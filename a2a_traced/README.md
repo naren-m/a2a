@@ -8,9 +8,16 @@ Traced wrapper for a2a-python SDK with full LLM agent observability.
 pip install -e .[dev,llm]
 ```
 
-## Quick Usage
+## Usage
 
-See examples/ directory (coming soon)
+```python
+import a2a_traced
+# Decorators and models will be available after Phase 2-8 implementation
+```
+
+## Status
+
+🚧 **Under Development** - Core functionality being implemented
 
 ## Description
 
