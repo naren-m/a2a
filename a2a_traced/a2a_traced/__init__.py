@@ -10,6 +10,8 @@ from a2a_traced.context_propagation import (
     get_span_stack,
 )
 from a2a_traced.context_capture import LLMContextCaptureMixin
+from a2a_traced.decorators import traced_agent, traced_function, traced_tool
+from a2a_traced.fail_safe import FailSafeTraceClient
 
 __version__ = "1.0.0"
 __all__ = [
@@ -23,4 +25,8 @@ __all__ = [
     "pop_span",
     "get_current_span",
     "get_span_stack",
+    "traced_agent",
+    "traced_function",
+    "traced_tool",
+    "FailSafeTraceClient",
 ]
