@@ -80,13 +80,17 @@ def traced_agent(trace_client: TraceClient, fail_safe: bool = True):
                         except Exception:
                             pass  # Don't fail on decision extraction
 
-                    tracer.end_trace(status="completed")
-                    return result
+                # Span exited - now complete trace
+                tracer.complete_trace(
+                    status="completed",
+                    summary={"result": "success"}
+                )
+                return result
 
             except Exception as e:
                 # Agent failed - trace the error
                 if trace_id:
-                    tracer.end_trace(
+                    tracer.complete_trace(
                         status="failed",
                         summary={"error": str(e), "type": type(e).__name__}
                     )

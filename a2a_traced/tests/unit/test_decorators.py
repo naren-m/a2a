@@ -32,7 +32,7 @@ async def test_traced_agent_decorator_wraps_run_method():
 
     # Trace was created
     mock_trace_client.start_trace.assert_called_once()
-    mock_trace_client.end_trace.assert_called_once()
+    mock_trace_client.complete_trace.assert_called_once()
 
 
 @pytest.mark.asyncio
@@ -61,6 +61,6 @@ async def test_traced_agent_handles_errors():
         await agent.run({"task": "test"})
 
     # Error was traced
-    mock_trace_client.end_trace.assert_called_once()
-    call_kwargs = mock_trace_client.end_trace.call_args[1]
+    mock_trace_client.complete_trace.assert_called_once()
+    call_kwargs = mock_trace_client.complete_trace.call_args[1]
     assert call_kwargs.get('status') == 'failed'

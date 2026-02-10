@@ -44,9 +44,9 @@ class FailSafeTraceClient:
         """Start a trace (fail-safe)."""
         return self._safe_call('start_trace', *args, **kwargs)
 
-    def end_trace(self, *args, **kwargs):
-        """End a trace (fail-safe)."""
-        return self._safe_call('end_trace', *args, **kwargs)
+    def complete_trace(self, *args, **kwargs):
+        """Complete a trace (fail-safe)."""
+        return self._safe_call('complete_trace', *args, **kwargs)
 
     def add_decision(self, *args, **kwargs):
         """Add a decision (fail-safe)."""

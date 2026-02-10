@@ -95,7 +95,7 @@ def test_fail_safe_all_methods_covered():
     fail_safe = FailSafeTraceClient(mock_client)
 
     # Test all methods exist and are callable
-    methods = ['start_trace', 'end_trace', 'add_decision', 'add_step', 'add_artifact', 'span']
+    methods = ['start_trace', 'complete_trace', 'add_decision', 'add_step', 'add_artifact', 'span']
     for method in methods:
         assert hasattr(fail_safe, method)
         assert callable(getattr(fail_safe, method))
