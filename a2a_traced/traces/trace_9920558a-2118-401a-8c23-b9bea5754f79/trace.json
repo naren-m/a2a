@@ -1,0 +1,205 @@
+{
+  "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
+  "trace_type": "agent_execution",
+  "status": "completed",
+  "created_at": "2026-02-10T18:42:27.628703+00:00",
+  "completed_at": "2026-02-10T18:42:27.729976+00:00",
+  "duration_ms": 101,
+  "trigger": {
+    "type": "a2a_task",
+    "source": "demo_system",
+    "triggered_by": "demo_system",
+    "triggered_at": "2026-02-10T18:42:27.628522+00:00"
+  },
+  "metadata": {
+    "agent": "TaskPlannerAgent",
+    "task_type": "dict"
+  },
+  "root_span_id": null,
+  "spans": [
+    {
+      "span_id": "span_88b3203c2f39",
+      "parent_span_id": "span_a48bbe1e40bd",
+      "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
+      "name": "LLM Call: call_llm",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-10T18:42:27.628799+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_d031444a6a1e",
+          "span_id": "span_88b3203c2f39",
+          "step_type": "decision",
+          "name": "LLM Decision: call_llm",
+          "status": "completed",
+          "start_time": "2026-02-10T18:42:27.729924+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "task_complexity",
+                "score": 0.9,
+                "weight": 0.4
+              },
+              {
+                "factor": "time_constraints",
+                "score": 0.8,
+                "weight": 0.3
+              },
+              {
+                "factor": "resource_availability",
+                "score": 0.9,
+                "weight": 0.3
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "The task is complex and requires breaking down into smaller steps. Parallel execution of subtasks will improve efficiency.",
+            "criteria": [
+              {
+                "factor": "task_complexity",
+                "score": 0.9,
+                "weight": 0.4
+              },
+              {
+                "factor": "time_constraints",
+                "score": 0.8,
+                "weight": 0.3
+              },
+              {
+                "factor": "resource_availability",
+                "score": 0.9,
+                "weight": 0.3
+              }
+            ],
+            "final_score": 0.87,
+            "decision_logic": {
+              "reasoning": "The task is complex and requires breaking down into smaller steps. Parallel execution of subtasks will improve efficiency.",
+              "criteria": [
+                {
+                  "factor": "task_complexity",
+                  "score": 0.9,
+                  "weight": 0.4
+                },
+                {
+                  "factor": "time_constraints",
+                  "score": 0.8,
+                  "weight": 0.3
+                },
+                {
+                  "factor": "resource_availability",
+                  "score": 0.9,
+                  "weight": 0.3
+                }
+              ],
+              "final_score": 0.87
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_7420cab71811",
+          "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
+          "span_id": "span_88b3203c2f39",
+          "name": "LLM Context",
+          "artifact_type": "context",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-10T18:42:27.628820+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 381
+          },
+          "content": {
+            "model": "gpt-4-turbo",
+            "temperature": 0.7,
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are a task planning assistant."
+              },
+              {
+                "role": "user",
+                "content": "Plan how to execute: Implement user authentication with tests and documentation"
+              }
+            ],
+            "prompt_tokens": 22,
+            "tools_available": [
+              "create_subtasks",
+              "delegate",
+              "execute"
+            ],
+            "agent_state": {
+              "name": "DemoAgent",
+              "mode": "planning"
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-10T18:42:27.729943+00:00",
+      "duration_ms": 101
+    },
+    {
+      "span_id": "span_a48bbe1e40bd",
+      "parent_span_id": null,
+      "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
+      "name": "TaskPlannerAgent Execution",
+      "type": "agent",
+      "status": "completed",
+      "start_time": "2026-02-10T18:42:27.628754+00:00",
+      "agent_metadata": {},
+      "steps": [],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_fb31a106ee17",
+          "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
+          "span_id": "span_a48bbe1e40bd",
+          "name": "Pre-Execution Context",
+          "artifact_type": "context",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-10T18:42:27.628786+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 301
+          },
+          "content": {
+            "model": "gpt-4-turbo",
+            "temperature": 0.7,
+            "messages": [
+              {
+                "role": "system",
+                "content": "You are a task planning assistant."
+              },
+              {
+                "role": "user",
+                "content": ""
+              }
+            ],
+            "prompt_tokens": 0,
+            "tools_available": [
+              "create_subtasks",
+              "delegate",
+              "execute"
+            ],
+            "agent_state": {
+              "name": "DemoAgent",
+              "mode": "planning"
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-10T18:42:27.729967+00:00",
+      "duration_ms": 101
+    }
+  ],
+  "summary": {
+    "total_spans": 2,
+    "failed_spans": 0,
+    "extra": {},
+    "result": "success"
+  }
+}
