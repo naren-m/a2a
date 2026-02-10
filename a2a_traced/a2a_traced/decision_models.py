@@ -34,8 +34,8 @@ class LLMContext(BaseModel):
     """Context provided to LLM for decision making."""
 
     model: str = Field(description="LLM model name")
-    temperature: float = Field(description="Temperature setting")
+    temperature: float = Field(ge=0.0, le=2.0, description="Temperature setting")
     messages: List[Dict[str, str]] = Field(description="Conversation messages")
-    prompt_tokens: int = Field(description="Estimated prompt tokens")
+    prompt_tokens: int = Field(ge=0, description="Estimated prompt tokens")
     tools_available: List[str] = Field(default_factory=list, description="Available tools")
     agent_state: Dict[str, Any] = Field(default_factory=dict, description="Agent state")

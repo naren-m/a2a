@@ -1,6 +1,6 @@
 """A2A Traced - Observability wrapper for a2a-python SDK."""
 
-__version__ = "1.0.0"
+from a2a_traced.decision_models import AgentDecision, DecisionCriteria, LLMContext
 
-# Exports will be added in later phases
-__all__ = []
+__version__ = "1.0.0"
+__all__ = ["AgentDecision", "DecisionCriteria", "LLMContext"]
