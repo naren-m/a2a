@@ -8,7 +8,7 @@ PYTEST := $(VENV)/bin/pytest
 AGENT_TRACER_DIR := $(shell cd .. && pwd)
 PROJECT_DIR := $(shell pwd)
 
-.PHONY: help venv install demo test test-unit test-integration test-imports clean clean-all
+.PHONY: help venv install demo test test-unit test-integration test-imports export-jaeger jaeger-ui clean clean-all
 
 help:
 	@echo "A2A Traced - Available Commands"
@@ -20,6 +20,8 @@ help:
 	@echo "make test-unit     - Run only unit tests"
 	@echo "make test-integration - Run only integration tests"
 	@echo "make test-imports  - Run only import tests"
+	@echo "make export-jaeger - Export traces to Jaeger format"
+	@echo "make jaeger-ui     - Start Jaeger UI (requires Docker)"
 	@echo "make clean         - Clean traces and cache"
 	@echo "make clean-all     - Clean everything including venv"
 
@@ -88,10 +90,52 @@ test-imports: venv
 	@echo "Running import tests..."
 	@PYTHONPATH="$(AGENT_TRACER_DIR):$(PROJECT_DIR)" $(PYTEST) tests/test_imports.py -v
 
+# Export traces to Jaeger format
+export-jaeger: venv
+	@if [ ! -d "$(VENV)/lib" ]; then \
+		echo "Virtual environment not set up. Run 'make install' first."; \
+		exit 1; \
+	fi
+	@if [ ! -d "traces/" ]; then \
+		echo "No traces directory found. Run 'make demo' first to generate traces."; \
+		exit 1; \
+	fi
+	@echo "Exporting traces to Jaeger format..."
+	@PYTHONPATH="$(AGENT_TRACER_DIR):$(PROJECT_DIR)" $(PYTHON) examples/export_to_jaeger.py traces/ jaeger_traces/
+	@echo ""
+	@echo "✓ Jaeger traces available in ./jaeger_traces/"
+	@echo ""
+	@echo "To view in Jaeger:"
+	@echo "  1. Run: make jaeger-ui"
+	@echo "  2. Open: http://localhost:16686"
+	@echo "  3. Service: a2a-agent"
+
+# Start Jaeger UI (requires Docker)
+jaeger-ui:
+	@echo "Starting Jaeger all-in-one (UI + collector)..."
+	@echo "This requires Docker to be installed and running."
+	@echo ""
+	@docker run -d --name jaeger \
+		-p 16686:16686 \
+		-p 14268:14268 \
+		jaegertracing/all-in-one:latest && \
+		echo "✓ Jaeger started successfully" && \
+		echo "" && \
+		echo "Jaeger UI: http://localhost:16686" && \
+		echo "Collector: http://localhost:14268/api/traces" && \
+		echo "" && \
+		echo "To stop: docker stop jaeger && docker rm jaeger" || \
+		(docker start jaeger 2>/dev/null && \
+		echo "✓ Jaeger already running" && \
+		echo "" && \
+		echo "Jaeger UI: http://localhost:16686") || \
+		echo "✗ Failed to start Jaeger. Make sure Docker is installed and running."
+
 # Clean traces and cache
 clean:
 	@echo "Cleaning traces and cache..."
 	@rm -rf traces/
+	@rm -rf jaeger_traces/
 	@rm -rf __pycache__/
 	@find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 	@find . -type d -name "*.egg-info" -exec rm -rf {} + 2>/dev/null || true

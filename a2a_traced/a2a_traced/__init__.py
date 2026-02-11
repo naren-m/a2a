@@ -17,6 +17,7 @@ from a2a_traced.decorators import (
     traced_llm_call,
 )
 from a2a_traced.fail_safe import FailSafeTraceClient
+from a2a_traced.exporters import JaegerExporter
 
 __version__ = "1.0.0"
 __all__ = [
@@ -35,4 +36,5 @@ __all__ = [
     "traced_tool",
     "traced_llm_call",
     "FailSafeTraceClient",
+    "JaegerExporter",
 ]
