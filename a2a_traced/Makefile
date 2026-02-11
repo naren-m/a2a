@@ -8,7 +8,7 @@ PYTEST := $(VENV)/bin/pytest
 AGENT_TRACER_DIR := $(shell cd .. && pwd)
 PROJECT_DIR := $(shell pwd)
 
-.PHONY: help venv install demo test test-unit test-integration test-imports export-jaeger jaeger-ui clean clean-all
+.PHONY: help venv install demo test test-unit test-integration test-imports export-jaeger send-to-jaeger jaeger-ui clean clean-all
 
 help:
 	@echo "A2A Traced - Available Commands"
@@ -20,7 +20,8 @@ help:
 	@echo "make test-unit     - Run only unit tests"
 	@echo "make test-integration - Run only integration tests"
 	@echo "make test-imports  - Run only import tests"
-	@echo "make export-jaeger - Export traces to Jaeger format"
+	@echo "make export-jaeger - Export traces to Jaeger JSON format"
+	@echo "make send-to-jaeger - Send traces to Jaeger UI (via Zipkin)"
 	@echo "make jaeger-ui     - Start Jaeger UI (requires Docker)"
 	@echo "make clean         - Clean traces and cache"
 	@echo "make clean-all     - Clean everything including venv"
@@ -109,6 +110,24 @@ export-jaeger: venv
 	@echo "  1. Run: make jaeger-ui"
 	@echo "  2. Open: http://localhost:16686"
 	@echo "  3. Service: a2a-agent"
+
+# Send traces to Jaeger UI (via Zipkin endpoint)
+send-to-jaeger: venv
+	@if [ ! -d "$(VENV)/lib" ]; then \
+		echo "Virtual environment not set up. Run 'make install' first."; \
+		exit 1; \
+	fi
+	@if [ ! -d "traces/" ]; then \
+		echo "No traces directory found. Run 'make demo' first to generate traces."; \
+		exit 1; \
+	fi
+	@echo "Sending traces to Jaeger..."
+	@PYTHONPATH="$(AGENT_TRACER_DIR):$(PROJECT_DIR)" $(PYTHON) -c "from a2a_traced.exporters import ZipkinExporter; import json; from pathlib import Path; [ZipkinExporter(service_name='a2a-agent').send_to_jaeger(json.load(open(f))) for f in Path('traces').glob('*/trace.json')]"
+	@echo ""
+	@echo "✓ Traces sent to Jaeger UI"
+	@echo ""
+	@echo "View at: http://localhost:16686"
+	@echo "Service: a2a-agent"
 
 # Start Jaeger UI (requires Docker)
 jaeger-ui:
