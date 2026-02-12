@@ -18,6 +18,7 @@ from a2a_traced.decorators import (
 )
 from a2a_traced.fail_safe import FailSafeTraceClient
 from a2a_traced.exporters import JaegerExporter
+from a2a_traced.langchain_integration import ComprehensiveTracingCallback
 
 __version__ = "1.0.0"
 __all__ = [
@@ -37,4 +38,5 @@ __all__ = [
     "traced_llm_call",
     "FailSafeTraceClient",
     "JaegerExporter",
+    "ComprehensiveTracingCallback",
 ]
