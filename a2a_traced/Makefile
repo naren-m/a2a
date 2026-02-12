@@ -8,7 +8,7 @@ PYTEST := $(VENV)/bin/pytest
 AGENT_TRACER_DIR := $(shell cd .. && pwd)
 PROJECT_DIR := $(shell pwd)
 
-.PHONY: help venv install demo test test-unit test-integration test-imports export-jaeger send-to-jaeger jaeger-ui check-ollama install-multi-agent clean clean-all
+.PHONY: help venv install demo test test-unit test-integration test-imports export-jaeger send-to-jaeger jaeger-ui check-ollama install-multi-agent demo-multi-agent demo-software-dev demo-data-pipeline demo-incident clean clean-all
 
 help:
 	@echo "A2A Traced - Available Commands"
@@ -25,6 +25,10 @@ help:
 	@echo "make jaeger-ui     - Start Jaeger UI (requires Docker)"
 	@echo "make install-multi-agent - Install LangGraph and Ollama dependencies"
 	@echo "make check-ollama  - Verify Ollama setup for multi-agent examples"
+	@echo "make demo-multi-agent - Run all multi-agent scenarios with tracing"
+	@echo "make demo-software-dev - Run software development scenario only"
+	@echo "make demo-data-pipeline - Run data pipeline scenario only"
+	@echo "make demo-incident - Run incident response scenario only"
 	@echo "make clean         - Clean traces and cache"
 	@echo "make clean-all     - Clean everything including venv"
 
@@ -164,6 +168,38 @@ install-multi-agent: install
 check-ollama: venv
 	@echo "Checking Ollama setup..."
 	@PYTHONPATH="$(AGENT_TRACER_DIR):$(PROJECT_DIR)" $(PYTHON) examples/multi_agent/ollama_setup.py
+
+# Run all multi-agent scenarios
+demo-multi-agent: check-ollama
+	@echo "Running all multi-agent scenarios with tracing..."
+	@echo "=================================================="
+	@PYTHONPATH="$(AGENT_TRACER_DIR):$(PROJECT_DIR)" $(PYTHON) examples/multi_agent/run_all_scenarios.py
+	@echo ""
+	@echo "✓ All scenarios complete. View traces at http://localhost:16686"
+
+# Run software development scenario
+demo-software-dev: check-ollama
+	@echo "Running Software Development Team scenario..."
+	@echo "=============================================="
+	@PYTHONPATH="$(AGENT_TRACER_DIR):$(PROJECT_DIR)" $(PYTHON) -c "from examples.multi_agent.scenarios.run_software_dev import run_software_dev_scenario; run_software_dev_scenario()"
+	@echo ""
+	@echo "✓ Scenario complete. View traces at http://localhost:16686 (service: software-dev-team)"
+
+# Run data pipeline scenario
+demo-data-pipeline: check-ollama
+	@echo "Running Data Pipeline Processing scenario..."
+	@echo "=============================================="
+	@PYTHONPATH="$(AGENT_TRACER_DIR):$(PROJECT_DIR)" $(PYTHON) -c "from examples.multi_agent.scenarios.run_data_pipeline import run_data_pipeline_scenario; run_data_pipeline_scenario()"
+	@echo ""
+	@echo "✓ Scenario complete. View traces at http://localhost:16686 (service: data-pipeline)"
+
+# Run incident response scenario
+demo-incident: check-ollama
+	@echo "Running Incident Response Team scenario..."
+	@echo "=============================================="
+	@PYTHONPATH="$(AGENT_TRACER_DIR):$(PROJECT_DIR)" $(PYTHON) -c "from examples.multi_agent.scenarios.run_incident_response import run_incident_response_scenario; run_incident_response_scenario()"
+	@echo ""
+	@echo "✓ Scenario complete. View traces at http://localhost:16686 (service: incident-response-team)"
 
 # Clean traces and cache
 clean:
