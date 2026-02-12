@@ -14,7 +14,10 @@ from langchain_core.outputs import LLMResult
 from agent_tracer import TraceClient
 from a2a_traced.decision_models import AgentDecision, DecisionCriteria
 from a2a_traced.fail_safe import FailSafeTraceClient
-from a2a_traced.context_propagation import set_current_trace_id
+from a2a_traced.context_propagation import (
+    get_current_trace_id,
+    set_current_trace_id,
+)
 
 # Module logger
 logger = logging.getLogger(__name__)
@@ -129,8 +132,11 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
         try:
             node_name = serialized.get("name", "unknown_node") if serialized else "unknown_node"
 
-            # Start trace on first node (if not already started)
-            if str(run_id) not in self._run_id_to_span:
+            # Check if we're in a workflow context
+            existing_trace = get_current_trace_id()
+
+            # Start trace on first node only if NOT in workflow context
+            if str(run_id) not in self._run_id_to_span and not existing_trace:
                 trace_id = self.trace_client.start_trace(
                     trigger_type="langchain_node",
                     triggered_by=node_name,
@@ -142,10 +148,10 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
                 )
                 set_current_trace_id(trace_id)
 
-            # Enter span context for this node
+            # Enter span context for this node (works in both workflow and standalone mode)
             span_ctx = self.trace_client.span(node_name, "node")
             span_ctx.__enter__()
-            
+
             # Store span context manager for later cleanup
             self._run_id_to_span[str(run_id)] = span_ctx
 
