@@ -4,9 +4,26 @@ Agent developers inherit from this and implement their logic.
 Tracing happens automatically via callbacks.
 """
 
-from typing import TypedDict, Annotated, Dict, Any
+from typing import TypedDict, Annotated, Dict, Any, Optional
 from langgraph.graph import StateGraph, END
 from langchain_ollama import ChatOllama
+import ollama
+
+
+def get_default_llama_model() -> str:
+    """Get the first available llama model from Ollama.
+
+    Returns:
+        Model name, or 'llama2' as fallback
+    """
+    try:
+        client = ollama.Client()
+        models = client.list()
+        model_names = [m.model for m in models.models]
+        llama_models = [name for name in model_names if 'llama' in name.lower()]
+        return llama_models[0] if llama_models else 'llama2'
+    except:
+        return 'llama2'  # Fallback
 
 
 class MultiAgentState(TypedDict):
@@ -49,7 +66,7 @@ class BaseLangGraphAgent:
         self,
         agent_id: str,
         role: str,
-        model: str = "llama2",
+        model: Optional[str] = None,
         temperature: float = 0.7
     ):
         """Initialize base agent.
@@ -57,17 +74,17 @@ class BaseLangGraphAgent:
         Args:
             agent_id: Unique agent identifier
             role: Agent role description
-            model: Ollama model to use
+            model: Ollama model to use (auto-detects first llama model if None)
             temperature: LLM temperature
         """
         self.agent_id = agent_id
         self.role = role
-        self.model = model
+        self.model = model or get_default_llama_model()
         self.temperature = temperature
 
         # LLM instance
         self.llm = ChatOllama(
-            model=model,
+            model=self.model,
             temperature=temperature
         )
 

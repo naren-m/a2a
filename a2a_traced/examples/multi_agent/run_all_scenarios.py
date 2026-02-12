@@ -11,11 +11,12 @@ Each scenario demonstrates zero-code distributed tracing with the @traced_agent 
 """
 
 import sys
+import asyncio
 from typing import Dict, List
 
-from scenarios.run_software_dev import run_software_dev_scenario
-from scenarios.run_data_pipeline import run_data_pipeline_scenario
-from scenarios.run_incident_response import run_incident_response_scenario
+from scenarios.software_dev import run_software_dev_scenario
+from scenarios.data_pipeline import run_data_pipeline_scenario
+from scenarios.incident_response import run_incident_response_scenario
 
 
 def print_banner(title: str) -> None:
@@ -38,7 +39,6 @@ def print_summary(results: List[Dict[str, any]]) -> None:
         print(f"{status} {result['name']}")
         if result["success"]:
             print(f"  Trace ID: {result['trace_id']}")
-            print(f"  Duration: {result['duration']:.2f}s")
         else:
             print(f"  Error: {result['error']}")
         print()
@@ -60,7 +60,7 @@ def print_summary(results: List[Dict[str, any]]) -> None:
     print("=" * 80 + "\n")
 
 
-def main() -> int:
+async def main() -> int:
     """Run all scenarios and report results."""
     print_banner("MULTI-AGENT TRACING DEMONSTRATIONS")
     print("Running all scenarios with distributed tracing enabled...")
@@ -71,14 +71,14 @@ def main() -> int:
     # Scenario 1: Software Development Team
     print_banner("Scenario 1: Software Development Team")
     try:
-        trace_id, duration = run_software_dev_scenario()
+        result = await run_software_dev_scenario()
         results.append({
             "name": "Software Development Team",
             "success": True,
-            "trace_id": trace_id,
-            "duration": duration
+            "trace_id": result["trace_id"],
+            "duration": 0.0  # Duration not tracked in current implementation
         })
-        print(f"✓ Completed in {duration:.2f}s (Trace ID: {trace_id})")
+        print(f"✓ Completed (Trace ID: {result['trace_id']})")
     except Exception as e:
         results.append({
             "name": "Software Development Team",
@@ -90,14 +90,14 @@ def main() -> int:
     # Scenario 2: Data Pipeline Processing
     print_banner("Scenario 2: Data Pipeline Processing")
     try:
-        trace_id, duration = run_data_pipeline_scenario()
+        result = await run_data_pipeline_scenario()
         results.append({
             "name": "Data Pipeline Processing",
             "success": True,
-            "trace_id": trace_id,
-            "duration": duration
+            "trace_id": result["trace_id"],
+            "duration": 0.0  # Duration not tracked in current implementation
         })
-        print(f"✓ Completed in {duration:.2f}s (Trace ID: {trace_id})")
+        print(f"✓ Completed (Trace ID: {result['trace_id']})")
     except Exception as e:
         results.append({
             "name": "Data Pipeline Processing",
@@ -109,14 +109,14 @@ def main() -> int:
     # Scenario 3: Incident Response Team
     print_banner("Scenario 3: Incident Response Team")
     try:
-        trace_id, duration = run_incident_response_scenario()
+        result = await run_incident_response_scenario()
         results.append({
             "name": "Incident Response Team",
             "success": True,
-            "trace_id": trace_id,
-            "duration": duration
+            "trace_id": result["trace_id"],
+            "duration": 0.0  # Duration not tracked in current implementation
         })
-        print(f"✓ Completed in {duration:.2f}s (Trace ID: {trace_id})")
+        print(f"✓ Completed (Trace ID: {result['trace_id']})")
     except Exception as e:
         results.append({
             "name": "Incident Response Team",
@@ -134,4 +134,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(asyncio.run(main()))

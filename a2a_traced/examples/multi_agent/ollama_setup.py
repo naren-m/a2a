@@ -39,39 +39,58 @@ def check_ollama_running():
 
 
 def check_llama2_available(client):
-    """Check if llama2 model is available."""
-    print("\nChecking if llama2 model is available...")
+    """Check if llama model is available (llama2, llama3.x, etc)."""
+    print("\nChecking if llama model is available...")
 
     try:
         models = client.list()
-        model_names = [model['name'] for model in models.get('models', [])]
+        # models is a ListModelsResponse with a models attribute
+        model_names = [m.model for m in models.models]
 
-        # Check for llama2 variants
-        llama2_models = [name for name in model_names if 'llama2' in name.lower()]
+        # Check for any llama model
+        llama_models = [name for name in model_names if 'llama' in name.lower()]
 
-        if llama2_models:
-            print(f"✓ llama2 model found: {llama2_models[0]}")
+        if llama_models:
+            print(f"✓ Llama model(s) found: {llama_models[0]}")
+            if len(llama_models) > 1:
+                print(f"  (and {len(llama_models)-1} more)")
             return True
         else:
-            print("❌ llama2 model not found")
+            print("❌ No llama model found")
             print("\nAvailable models:", model_names if model_names else "None")
-            print("\nTo pull llama2 model:")
+            print("\nTo pull a llama model:")
             print("  ollama pull llama2")
-            print("\nThis will download ~3.8GB")
+            print("  ollama pull llama3.1")
+            print("  ollama pull llama3.2")
+            print("\nThis will download ~3-5GB")
             return False
 
     except Exception as e:
         print(f"❌ Error checking models: {e}")
+        import traceback
+        traceback.print_exc()
         return False
 
 
 def test_simple_generation(client):
-    """Test basic text generation with llama2."""
+    """Test basic text generation with available llama model."""
     print("\nTesting basic text generation...")
 
     try:
+        # Find first available llama model
+        models = client.list()
+        model_names = [m.model for m in models.models]
+        llama_models = [name for name in model_names if 'llama' in name.lower()]
+
+        if not llama_models:
+            print("❌ No llama model available for testing")
+            return False
+
+        model_to_use = llama_models[0]
+        print(f"Using model: {model_to_use}")
+
         response = client.chat(
-            model='llama2',
+            model=model_to_use,
             messages=[
                 {
                     'role': 'user',

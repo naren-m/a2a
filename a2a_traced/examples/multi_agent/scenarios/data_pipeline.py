@@ -289,21 +289,18 @@ async def run_data_pipeline_scenario():
         coordinator = TracedCoordinator(
             agent_id="coordinator",
             role="Pipeline Coordinator",
-            model="llama2",
             temperature=0.7
         )
 
         data_fetch = TracedDataFetch(
             agent_id="data_fetch",
             role="Data Fetcher",
-            model="llama2",
             temperature=0.7
         )
 
         data_analysis = TracedDataAnalysis(
             agent_id="data_analysis",
             role="Data Analyst",
-            model="llama2",
             temperature=0.7
         )
 
@@ -355,19 +352,23 @@ async def run_data_pipeline_scenario():
 
         # Export to Jaeger
         print("\n=== Exporting to Jaeger ===")
-        exporter = ZipkinExporter(
-            endpoint="http://localhost:9411/api/v2/spans",
-            service_name="data-pipeline-agents"
-        )
+        exporter = ZipkinExporter(service_name="data-pipeline-agents")
 
-        # Get all traces and export
-        traces = storage.get_all_traces()
-        for trace in traces:
-            success = exporter.export_trace(trace)
-            if success:
-                print(f"✓ Exported trace {trace.trace_id} to Jaeger")
-            else:
-                print(f"✗ Failed to export trace {trace.trace_id}")
+        # Get all traces from storage directory
+        import json
+        from pathlib import Path
+
+        storage_path = Path(storage.storage_dir)
+        for trace_dir in storage_path.glob("trace_*"):
+            trace_file = trace_dir / "trace.json"
+            if trace_file.exists():
+                with open(trace_file, 'r') as f:
+                    trace_dict = json.load(f)
+                success = exporter.send_to_jaeger(trace_dict)
+                if success:
+                    print(f"✓ Exported trace {trace_dict['trace_id']} to Jaeger")
+                else:
+                    print(f"✗ Failed to export trace {trace_dict['trace_id']}")
 
         return {
             "trace_id": trace_id,

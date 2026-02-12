@@ -127,7 +127,7 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
             metadata: Optional metadata
         """
         try:
-            node_name = serialized.get("name", "unknown_node")
+            node_name = serialized.get("name", "unknown_node") if serialized else "unknown_node"
 
             # Start trace on first node (if not already started)
             if str(run_id) not in self._run_id_to_span:
