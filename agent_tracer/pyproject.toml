@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "agent-tracer"
 version = "0.1.0"
 description = "Universal tracing library for ANY AI agent system"
+readme = {text = "# Agent Tracer\n\nUniversal tracing library for ANY AI agent system - RCA, monitoring, CI/CD, orchestration, or custom agents.\n\n## Features\n\n- 100% Generic - Zero domain-specific coupling\n- Flexible Metadata - Any key-value pairs, stored as JSONB\n- Hierarchical Tracing - Trace → Spans → Steps → Artifacts\n- Decision Capture - Reasoning, criteria, confidence scores\n- Multi-Use Cases - Works with RCA, monitoring, CI/CD, and more", content-type = "text/markdown"}
 requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [
