@@ -153,6 +153,69 @@ class MyAgent(LLMContextCaptureMixin):
         )
 ```
 
+### 🤝 Multi-Agent Workflows
+
+**Unified tracing for multi-agent systems** using the `traced_workflow` context manager:
+
+```python
+from a2a_traced.workflow import traced_workflow
+from a2a_traced.decorators import traced_agent
+
+# Setup trace client
+storage = TraceStorageBackend(db_conn=None, storage_dir="traces/")
+trace_client = TraceClient(storage)
+
+# Decorate your agents
+@traced_agent(trace_client)
+class CoordinatorAgent:
+    async def run(self, task):
+        return {"status": "coordinated"}
+
+@traced_agent(trace_client)
+class ResearchAgent:
+    async def run(self, task):
+        return {"findings": "data"}
+
+# Run multi-agent workflow with unified tracing
+async def main():
+    async with traced_workflow(
+        trace_client,
+        workflow_name="Feature Design Workflow",
+        metadata={
+            "agents": ["coordinator", "research", "analysis"],
+            "task": "Design authentication system"
+        }
+    ) as trace_id:
+        print(f"Workflow trace: {trace_id}")
+
+        # All agents participate in the same trace
+        coord_result = await coordinator.run({"task": "coordinate"})
+        research_result = await research.run({"task": "research"})
+
+        return {"coord": coord_result, "research": research_result}
+```
+
+**Benefits:**
+- **Single Unified Trace**: All agents appear as spans in one trace
+- **Automatic Lifecycle**: Handles trace start, completion, and cleanup
+- **Error Handling**: Properly marks traces as failed on errors
+- **Clean Code**: No manual trace management boilerplate
+
+**Jaeger UI View:**
+```
+Trace: Feature Design Workflow
+├── Span: CoordinatorAgent
+│   ├── Node: assess_task
+│   └── LLM: ChatOllama
+├── Span: ResearchAgent
+│   ├── Node: research
+│   └── LLM: ChatOllama
+└── Span: AnalysisAgent
+    └── ...
+```
+
+See `examples/multi_agent/` for complete multi-agent scenarios with LangGraph integration.
+
 ---
 
 ## 🏗️ Architecture
@@ -165,6 +228,9 @@ a2a_traced/
 │   ├── @traced_function    → Async function tracing
 │   └── @traced_tool        → Tool execution tracing
 │
+├── workflow.py             # Multi-agent workflow tracing
+│   └── traced_workflow()   → Unified trace context manager
+│
 ├── decision_models.py      # Pydantic models for decisions
 │   ├── AgentDecision       → Structured decision output
 │   ├── DecisionCriteria    → Evaluation criteria
@@ -175,7 +241,8 @@ a2a_traced/
 │
 ├── context_propagation.py  # Trace ID propagation
 │   ├── get_current_trace_id() → Retrieve active trace ID
-│   └── set_current_trace_id() → Set trace context
+│   ├── set_current_trace_id() → Set trace context
+│   └── clear_trace_context() → Cleanup after workflow
 │
 └── fail_safe.py            # Fail-safe wrapper
     └── FailSafeTraceClient → Error-tolerant tracing
@@ -183,12 +250,21 @@ a2a_traced/
 
 ### Integration Flow
 
+**Single Agent:**
 1. **@traced_agent** wraps agent.run()
 2. Creates trace and sets context (via `set_current_trace_id`)
 3. **@traced_llm_call** captures context before LLM
 4. LLM returns **AgentDecision**
 5. Decision extracted and logged with criteria
 6. Trace completed with status and summary
+
+**Multi-Agent Workflow:**
+1. **traced_workflow** context manager creates root trace
+2. Sets trace context for all nested operations
+3. Each **@traced_agent** creates a child span (not a new trace)
+4. LangGraph nodes and LLM calls create nested spans
+5. Workflow completion triggers trace cleanup
+6. Single unified trace visible in Jaeger UI
 
 ---
 
@@ -229,6 +305,30 @@ async def process_data(data: list) -> dict:
     processed = [transform(item) for item in data]
     return {"processed": processed}
 ```
+
+### Multi-Agent Scenarios
+
+Three complete multi-agent scenarios with LangGraph integration:
+
+```bash
+# Software Development Workflow (4 agents)
+python examples/multi_agent/scenarios/software_dev.py
+
+# Data Pipeline Processing (3 agents)
+python examples/multi_agent/scenarios/data_pipeline.py
+
+# Incident Response Management (3 agents)
+python examples/multi_agent/scenarios/incident_response.py
+```
+
+Each scenario demonstrates:
+- Unified workflow tracing with `traced_workflow`
+- Multiple agents with LangGraph state machines
+- Automatic LLM call tracing via callbacks
+- Zero tracing code in agent logic
+- Single trace visible in Jaeger UI at `http://localhost:16686`
+
+See `examples/multi_agent/` directory for full source code.
 
 ---
 
