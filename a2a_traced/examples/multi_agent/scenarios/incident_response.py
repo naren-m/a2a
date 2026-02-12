@@ -14,6 +14,7 @@ from typing import Dict, Any
 from langgraph.graph import StateGraph, END
 
 from a2a_traced.decorators import traced_agent
+from a2a_traced.workflow import traced_workflow
 from examples.multi_agent.base_agent import BaseLangGraphAgent, MultiAgentState
 from agent_tracer import TraceClient
 from agent_tracer.storage import TraceStorageBackend
@@ -266,20 +267,19 @@ async def run_incident_response_scenario():
     storage = TraceStorageBackend(db_conn=None, storage_dir="traces/incident_response_scenario")
     trace_client = TraceClient(storage)
 
-    # Start main trace
-    trace_id = trace_client.start_trace(
-        trigger_type="multi_agent_workflow",
-        triggered_by="incident_response_scenario",
+    # Use traced_workflow for unified multi-agent tracing
+    async with traced_workflow(
+        trace_client,
+        workflow_name="Incident Response Workflow",
         metadata={
             "scenario": "database_error_troubleshooting",
             "agents": ["coordinator", "diagnostics", "resolution"],
-            "workflow_type": "incident_management"
+            "workflow_type": "incident_management",
+            "task": "Troubleshoot database connection timeout errors in production"
         }
-    )
+    ) as trace_id:
+        print(f"Started trace: {trace_id}")
 
-    print(f"Started trace: {trace_id}")
-
-    try:
         # Apply @traced_agent decorator to create traced instances
         TracedCoordinator = traced_agent(trace_client)(CoordinatorAgent)
         TracedDiagnostics = traced_agent(trace_client)(DiagnosticsAgent)
@@ -338,21 +338,11 @@ async def run_incident_response_scenario():
         })
         print(f"Closure: {final_result['results'].get('incident_closure', 'N/A')}")
 
-        # Complete trace
-        trace_client.complete_trace(
-            status="completed",
-            summary={
-                "workflow": "database_error_troubleshooting",
-                "agents_executed": 3,
-                "final_result": final_result["results"].get("incident_closure", "")
-            }
-        )
-
         print(f"\n✓ Trace completed: {trace_id}")
 
         # Export to Jaeger
         print("\n=== Exporting to Jaeger ===")
-        exporter = ZipkinExporter(service_name="incident-response-agents")
+        exporter = ZipkinExporter(service_name="incident-response")
 
         # Get all traces from storage directory
         import json
@@ -375,15 +365,6 @@ async def run_incident_response_scenario():
             "final_result": final_result,
             "status": "success"
         }
-
-    except Exception as e:
-        # Handle errors
-        trace_client.complete_trace(
-            status="failed",
-            summary={"error": str(e), "type": type(e).__name__}
-        )
-        print(f"\n✗ Incident response failed: {e}")
-        raise
 
 
 # ==============================================================================
