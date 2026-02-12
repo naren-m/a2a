@@ -7,15 +7,17 @@ without requiring any tracing code in the agent implementation.
 
 from typing import Any, Dict, List, Optional
 import re
+import logging
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.outputs import LLMResult
 
+from agent_tracer import TraceClient
 from a2a_traced.decision_models import AgentDecision, DecisionCriteria
-from a2a_traced.context_propagation import (
-    set_current_trace_id,
-    push_span,
-    pop_span,
-)
+from a2a_traced.fail_safe import FailSafeTraceClient
+from a2a_traced.context_propagation import set_current_trace_id
+
+# Module logger
+logger = logging.getLogger(__name__)
 
 
 def _parse_decision_from_text(text: str) -> AgentDecision:
@@ -88,17 +90,19 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
     crash the agent execution.
     """
 
-    def __init__(self, auto_parse_decisions: bool = True):
-        """Initialize callback with internal state for span management.
+    def __init__(self, trace_client: TraceClient, auto_parse_decisions: bool = True, fail_safe: bool = True):
+        """Initialize callback with trace client and configuration.
 
         Args:
+            trace_client: TraceClient instance for recording traces
             auto_parse_decisions: If True, parse LLM responses into AgentDecision.
                                 If False, just log raw response without parsing.
+            fail_safe: If True, wrap trace_client in FailSafeTraceClient to prevent crashes
         """
         super().__init__()
+        self.trace_client = FailSafeTraceClient(trace_client) if fail_safe else trace_client
         self.auto_parse_decisions = auto_parse_decisions
-        self._active_spans: List[str] = []  # Stack-based span tracking
-        self._run_id_to_span: Dict[str, str] = {}  # Map run_id to span_id
+        self._run_id_to_span: Dict[str, Any] = {}  # Map run_id to span context manager
         self._llm_context: Optional[Dict[str, Any]] = None  # Store current LLM context
 
     def on_chain_start(
@@ -125,28 +129,36 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
         try:
             node_name = serialized.get("name", "unknown_node")
 
-            # Set trace ID on first node (if not already set)
-            if not self._active_spans:
-                set_current_trace_id(str(run_id))
+            # Start trace on first node (if not already started)
+            if str(run_id) not in self._run_id_to_span:
+                trace_id = self.trace_client.start_trace(
+                    trigger_type="langchain_node",
+                    triggered_by=node_name,
+                    metadata={
+                        "run_id": str(run_id),
+                        "parent_run_id": str(parent_run_id) if parent_run_id else None,
+                        "tags": tags or [],
+                    }
+                )
+                set_current_trace_id(trace_id)
 
-            # Push span for this node
-            span_id = push_span(
-                span_name=node_name,
-                span_type="node",
-                attributes={
-                    "inputs": inputs,
-                    "run_id": str(run_id),
-                    "parent_run_id": str(parent_run_id) if parent_run_id else None,
-                    "tags": tags or [],
-                }
+            # Enter span context for this node
+            span_ctx = self.trace_client.span(node_name, "node")
+            span_ctx.__enter__()
+            
+            # Store span context manager for later cleanup
+            self._run_id_to_span[str(run_id)] = span_ctx
+
+            # Add input data as artifact
+            self.trace_client.add_artifact(
+                f"Node Input: {node_name}",
+                "input",
+                inputs
             )
-
-            self._active_spans.append(span_id)
-            self._run_id_to_span[str(run_id)] = span_id
 
         except Exception as e:
             # Fail-safe: log but don't crash
-            print(f"[TracingCallback] Error in on_chain_start: {e}")
+            logger.exception(f"Error in on_chain_start: {e}")
 
     def on_chain_end(
         self,
@@ -162,15 +174,22 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
             run_id: Unique ID for this execution
         """
         try:
-            # Pop the span for this node
+            # Exit the span context for this node
             if str(run_id) in self._run_id_to_span:
-                pop_span()
-                span_id = self._run_id_to_span.pop(str(run_id))
-                if span_id in self._active_spans:
-                    self._active_spans.remove(span_id)
+                span_ctx = self._run_id_to_span.pop(str(run_id))
+                
+                # Add output data as artifact before exiting span
+                self.trace_client.add_artifact(
+                    "Node Output",
+                    "output",
+                    outputs
+                )
+                
+                # Exit span context
+                span_ctx.__exit__(None, None, None)
 
         except Exception as e:
-            print(f"[TracingCallback] Error in on_chain_end: {e}")
+            logger.exception(f"Error in on_chain_end: {e}")
 
     def on_llm_start(
         self,
@@ -206,24 +225,22 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
                 "metadata": metadata or {},
             }
 
-            # Push span for LLM call
-            span_id = push_span(
-                span_name=model_name,
-                span_type="llm",
-                attributes={
-                    "prompts": prompts,
-                    "run_id": str(run_id),
-                    "parent_run_id": str(parent_run_id) if parent_run_id else None,
-                    "model": model_name,
-                    "prompt_count": len(prompts),
-                }
+            # Enter span context for LLM call
+            span_ctx = self.trace_client.span(model_name, "llm")
+            span_ctx.__enter__()
+            
+            # Store span context manager
+            self._run_id_to_span[str(run_id)] = span_ctx
+
+            # Add prompts as artifact
+            self.trace_client.add_artifact(
+                f"LLM Prompts: {model_name}",
+                "prompts",
+                {"prompts": prompts, "model": model_name, "prompt_count": len(prompts)}
             )
 
-            self._active_spans.append(span_id)
-            self._run_id_to_span[str(run_id)] = span_id
-
         except Exception as e:
-            print(f"[TracingCallback] Error in on_llm_start: {e}")
+            logger.exception(f"Error in on_llm_start: {e}")
 
     def on_llm_end(
         self,
@@ -240,31 +257,56 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
         """
         try:
             # Extract response text
+            response_text = None
             if response.generations and len(response.generations) > 0:
                 if len(response.generations[0]) > 0:
                     response_text = response.generations[0][0].text
 
+                    # Add response as artifact
+                    self.trace_client.add_artifact(
+                        "LLM Response",
+                        "response",
+                        {"text": response_text, "context": self._llm_context}
+                    )
+
                     if self.auto_parse_decisions:
-                        # Parse into AgentDecision
+                        # Parse into AgentDecision and store
                         decision = _parse_decision_from_text(response_text)
-                        # Store decision in span (could be enhanced to update span attributes)
-                        # For now, just parse to validate the logic works
-                    else:
-                        # Just log raw response without parsing
-                        pass
+                        
+                        # Enrich decision with LLM context
+                        if self._llm_context:
+                            decision.context_used.update({
+                                "model": self._llm_context.get("model"),
+                                "prompts": self._llm_context.get("prompts"),
+                                "metadata": self._llm_context.get("metadata"),
+                            })
+                        
+                        # Store decision as artifact
+                        self.trace_client.add_decision(
+                            name="LLM Decision",
+                            reasoning=decision.reasoning,
+                            criteria=[
+                                {
+                                    "factor": c.factor,
+                                    "score": c.score,
+                                    "weight": c.weight,
+                                    "reasoning": c.reasoning
+                                }
+                                for c in decision.criteria
+                            ],
+                            final_score=decision.confidence
+                        )
 
             # Clear LLM context after processing response
             self._llm_context = None
 
-            # Pop the span for this LLM call
+            # Exit the span context for this LLM call
             if str(run_id) in self._run_id_to_span:
-                pop_span()
-                span_id = self._run_id_to_span.pop(str(run_id))
-                if span_id in self._active_spans:
-                    self._active_spans.remove(span_id)
+                span_ctx = self._run_id_to_span.pop(str(run_id))
+                span_ctx.__exit__(None, None, None)
 
         except Exception as e:
-            print(f"[TracingCallback] Error in on_llm_end: {e}")
+            logger.exception(f"Error in on_llm_end: {e}")
 
     def on_llm_error(
         self,
@@ -280,15 +322,23 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
             run_id: Unique ID for this LLM call
         """
         try:
-            # Pop span even on error
+            # Add error as artifact
+            self.trace_client.add_artifact(
+                "LLM Error",
+                "error",
+                {"error": str(error), "type": type(error).__name__}
+            )
+
+            # Clear LLM context on error
+            self._llm_context = None
+
+            # Exit span even on error
             if str(run_id) in self._run_id_to_span:
-                pop_span()
-                span_id = self._run_id_to_span.pop(str(run_id))
-                if span_id in self._active_spans:
-                    self._active_spans.remove(span_id)
+                span_ctx = self._run_id_to_span.pop(str(run_id))
+                span_ctx.__exit__(type(error), error, None)
 
         except Exception as e:
-            print(f"[TracingCallback] Error in on_llm_error: {e}")
+            logger.exception(f"Error in on_llm_error: {e}")
 
     def on_chain_error(
         self,
@@ -304,12 +354,17 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
             run_id: Unique ID for this execution
         """
         try:
-            # Pop span even on error
+            # Add error as artifact
+            self.trace_client.add_artifact(
+                "Chain Error",
+                "error",
+                {"error": str(error), "type": type(error).__name__}
+            )
+
+            # Exit span even on error
             if str(run_id) in self._run_id_to_span:
-                pop_span()
-                span_id = self._run_id_to_span.pop(str(run_id))
-                if span_id in self._active_spans:
-                    self._active_spans.remove(span_id)
+                span_ctx = self._run_id_to_span.pop(str(run_id))
+                span_ctx.__exit__(type(error), error, None)
 
         except Exception as e:
-            print(f"[TracingCallback] Error in on_chain_error: {e}")
+            logger.exception(f"Error in on_chain_error: {e}")
