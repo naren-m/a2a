@@ -99,7 +99,8 @@ async def traced_workflow(
             status="completed",
             summary={
                 "workflow_name": workflow_name,
-                "status": "success"
+                "status": "success",
+                **(metadata or {})
             }
         )
 
