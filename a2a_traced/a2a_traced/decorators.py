@@ -22,6 +22,27 @@ def traced_agent(trace_client: TraceClient, fail_safe: bool = True):
                 return result
     """
     def decorator(agent_class):
+        # Wrap __init__ to inject callbacks for LangGraph agents
+        original_init = agent_class.__init__
+
+        @functools.wraps(original_init)
+        def wrapped_init(self, *args, **kwargs):
+            # Call original __init__
+            original_init(self, *args, **kwargs)
+
+            # If this is a LangGraph agent (has callbacks attribute), inject our callback
+            if hasattr(self, 'callbacks') and isinstance(self.callbacks, list):
+                from a2a_traced.langchain_integration import ComprehensiveTracingCallback
+
+                # Create callback instance with the trace client
+                callback = ComprehensiveTracingCallback(trace_client)
+
+                # Insert at the front so it sees all events
+                self.callbacks.insert(0, callback)
+
+        agent_class.__init__ = wrapped_init
+
+        # Wrap run method with tracing
         original_run = agent_class.run
 
         @functools.wraps(original_run)
