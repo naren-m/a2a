@@ -1,0 +1,547 @@
+{
+  "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+  "trace_type": "agent_execution",
+  "status": "failed",
+  "created_at": "2026-02-12T05:39:07.991297+00:00",
+  "completed_at": "2026-02-12T05:39:18.238053+00:00",
+  "duration_ms": 10246,
+  "trigger": {
+    "type": "a2a_task",
+    "source": "unknown",
+    "triggered_by": "unknown",
+    "triggered_at": "2026-02-12T05:39:07.991266+00:00"
+  },
+  "metadata": {
+    "agent": "CoordinatorAgent",
+    "task_type": "dict"
+  },
+  "root_span_id": "span_f500208c2cac",
+  "spans": [
+    {
+      "span_id": "span_8b01c7be399c",
+      "parent_span_id": "span_f500208c2cac",
+      "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-12T05:39:07.994573+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_a68ac685a4bc",
+          "span_id": "span_8b01c7be399c",
+          "step_type": "decision",
+          "name": "LLM Decision",
+          "status": "completed",
+          "start_time": "2026-02-12T05:39:10.596544+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, enti",
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ],
+            "final_score": 0.5,
+            "decision_logic": {
+              "reasoning": "Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, enti",
+              "criteria": [
+                {
+                  "factor": "llm_analysis",
+                  "score": 0.5,
+                  "weight": 1.0,
+                  "reasoning": "Parsed from LLM response"
+                }
+              ],
+              "final_score": 0.5
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_66aeee8b9849",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_8b01c7be399c",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:07.994600+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 216
+          },
+          "content": {
+            "prompts": [
+              "Human: Initialize data pipeline for: Process user feedback data from mobile app reviews\n\nIdentify data sources and processing requirements in one sentence."
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_1e67c333c8c9",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_8b01c7be399c",
+          "name": "LLM Response",
+          "artifact_type": "response",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:10.596222+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 1068
+          },
+          "content": {
+            "text": "Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights.",
+            "context": {
+              "prompts": [
+                "Human: Initialize data pipeline for: Process user feedback data from mobile app reviews\n\nIdentify data sources and processing requirements in one sentence."
+              ],
+              "model": "ChatOllama",
+              "run_id": "019c505c-3c5a-7bb0-b4d3-0a3c008edbc9",
+              "parent_run_id": null,
+              "tags": [],
+              "metadata": {
+                "langgraph_step": 1,
+                "langgraph_node": "initialize_pipeline",
+                "langgraph_triggers": [
+                  "branch:to:initialize_pipeline"
+                ],
+                "langgraph_path": [
+                  "__pregel_pull",
+                  "initialize_pipeline"
+                ],
+                "langgraph_checkpoint_ns": "initialize_pipeline:8694fd83-049e-5163-ae44-9e53067662ea",
+                "checkpoint_ns": "initialize_pipeline:8694fd83-049e-5163-ae44-9e53067662ea",
+                "ls_provider": "ollama",
+                "ls_model_name": "llama3.1:8b",
+                "ls_model_type": "chat",
+                "ls_temperature": 0.7
+              }
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:39:10.596593+00:00",
+      "duration_ms": 2602
+    },
+    {
+      "span_id": "span_999bced5adc0",
+      "parent_span_id": "span_f500208c2cac",
+      "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-12T05:39:10.600965+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_fcec46806991",
+          "span_id": "span_999bced5adc0",
+          "step_type": "decision",
+          "name": "LLM Decision",
+          "status": "completed",
+          "start_time": "2026-02-12T05:39:15.158657+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "users, apps, and features, (5) Feature Identification to extract key characteristics of reviews, and (6) Data Integration to combine extracted data for predictive modeling",
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ],
+            "final_score": 0.5,
+            "decision_logic": {
+              "reasoning": "users, apps, and features, (5) Feature Identification to extract key characteristics of reviews, and (6) Data Integration to combine extracted data for predictive modeling",
+              "criteria": [
+                {
+                  "factor": "llm_analysis",
+                  "score": 0.5,
+                  "weight": 1.0,
+                  "reasoning": "Parsed from LLM response"
+                }
+              ],
+              "final_score": 0.5
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_fd04d869055b",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_999bced5adc0",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:10.601005+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 444
+          },
+          "content": {
+            "prompts": [
+              "Human: Coordinate data processing for: Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights.\n\nDefine processing sequence in one sentence."
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_0c495dd04d98",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_999bced5adc0",
+          "name": "LLM Response",
+          "artifact_type": "response",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:15.157296+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 1409
+          },
+          "content": {
+            "text": "The processing sequence involves: (1) Data Retrieval from Mobile app store review APIs, (2) Text Preprocessing to convert unstructured text into structured data, (3) Sentiment Analysis to identify positive/negative emotions, (4) Entity Extraction to identify relevant entities such as users, apps, and features, (5) Feature Identification to extract key characteristics of reviews, and (6) Data Integration to combine extracted data for predictive modeling.",
+            "context": {
+              "prompts": [
+                "Human: Coordinate data processing for: Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights.\n\nDefine processing sequence in one sentence."
+              ],
+              "model": "ChatOllama",
+              "run_id": "019c505c-4688-7b32-b555-b0ef52dcd868",
+              "parent_run_id": null,
+              "tags": [],
+              "metadata": {
+                "langgraph_step": 2,
+                "langgraph_node": "coordinate",
+                "langgraph_triggers": [
+                  "branch:to:coordinate"
+                ],
+                "langgraph_path": [
+                  "__pregel_pull",
+                  "coordinate"
+                ],
+                "langgraph_checkpoint_ns": "coordinate:10ee0ed0-fef9-f252-17be-d96021558591",
+                "checkpoint_ns": "coordinate:10ee0ed0-fef9-f252-17be-d96021558591",
+                "ls_provider": "ollama",
+                "ls_model_name": "llama3.1:8b",
+                "ls_model_type": "chat",
+                "ls_temperature": 0.7
+              }
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:39:15.158936+00:00",
+      "duration_ms": 4557
+    },
+    {
+      "span_id": "span_c48148a127c7",
+      "parent_span_id": "span_f500208c2cac",
+      "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-12T05:39:15.164961+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_361fc0a0595a",
+          "span_id": "span_c48148a127c7",
+          "step_type": "decision",
+          "name": "LLM Decision",
+          "status": "completed",
+          "start_time": "2026-02-12T05:39:18.229687+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "the lack of data",
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ],
+            "final_score": 0.5,
+            "decision_logic": {
+              "reasoning": "the lack of data",
+              "criteria": [
+                {
+                  "factor": "llm_analysis",
+                  "score": 0.5,
+                  "weight": 1.0,
+                  "reasoning": "Parsed from LLM response"
+                }
+              ],
+              "final_score": 0.5
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_368131159bf7",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_c48148a127c7",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:15.164997+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 181
+          },
+          "content": {
+            "prompts": [
+              "Human: Generate pipeline summary report:\n\nData: No data\nInsights: No insights\n\nSummarize key findings in 2 sentences."
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_db151181227e",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_c48148a127c7",
+          "name": "LLM Response",
+          "artifact_type": "response",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:18.229248+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 972
+          },
+          "content": {
+            "text": "**Pipeline Summary Report**\n\n**Data:** No data is available to analyze.\n\n**Insights:** Unfortunately, no insights can be drawn from the current state of our pipeline due to the lack of data.\n\n**Key Findings:**\nNo key findings are available at this time as there is no data to summarize.",
+            "context": {
+              "prompts": [
+                "Human: Generate pipeline summary report:\n\nData: No data\nInsights: No insights\n\nSummarize key findings in 2 sentences."
+              ],
+              "model": "ChatOllama",
+              "run_id": "019c505c-585c-7cc2-b5e6-2ebedd87d2e5",
+              "parent_run_id": null,
+              "tags": [],
+              "metadata": {
+                "langgraph_step": 3,
+                "langgraph_node": "finalize",
+                "langgraph_triggers": [
+                  "branch:to:finalize"
+                ],
+                "langgraph_path": [
+                  "__pregel_pull",
+                  "finalize"
+                ],
+                "langgraph_checkpoint_ns": "finalize:7866c620-9ec0-9f15-86e2-55d4df3b6ac0",
+                "checkpoint_ns": "finalize:7866c620-9ec0-9f15-86e2-55d4df3b6ac0",
+                "ls_provider": "ollama",
+                "ls_model_name": "llama3.1:8b",
+                "ls_model_type": "chat",
+                "ls_temperature": 0.7
+              }
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:39:18.229755+00:00",
+      "duration_ms": 3064
+    },
+    {
+      "span_id": "span_f500208c2cac",
+      "parent_span_id": null,
+      "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+      "name": "CoordinatorAgent Execution",
+      "type": "agent",
+      "status": "completed",
+      "start_time": "2026-02-12T05:39:07.991495+00:00",
+      "agent_metadata": {},
+      "steps": [],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_55d0227313b4",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_f500208c2cac",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:10.597834+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 1012
+          },
+          "content": {
+            "context": {
+              "pipeline_config": "Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights.",
+              "processing_sequence": "The processing sequence involves extracting raw review data from API sources, cleaning and preprocessing the data, performing sentiment analysis and keyword extraction, calculating rating scores, and storing the processed data in a centralized database or analytics platform."
+            },
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Pipeline initialized: Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights."
+              }
+            ]
+          }
+        },
+        {
+          "artifact_id": "artifact_2dedfc50f350",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_f500208c2cac",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:15.161562+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 1701
+          },
+          "content": {
+            "context": {
+              "pipeline_config": "Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights.",
+              "processing_sequence": "The processing sequence involves: (1) Data Retrieval from Mobile app store review APIs, (2) Text Preprocessing to convert unstructured text into structured data, (3) Sentiment Analysis to identify positive/negative emotions, (4) Entity Extraction to identify relevant entities such as users, apps, and features, (5) Feature Identification to extract key characteristics of reviews, and (6) Data Integration to combine extracted data for predictive modeling."
+            },
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Pipeline initialized: Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights."
+              },
+              {
+                "role": "coordinator",
+                "content": "Sequence: The processing sequence involves: (1) Data Retrieval from Mobile app store review APIs, (2) Text Preprocessing to convert unstructured text into structured data, (3) Sentiment Analysis to identify positive/negative emotions, (4) Entity Extraction to identify relevant entities such as users, apps, and features, (5) Feature Identification to extract key characteristics of reviews, and (6) Data Integration to combine extracted data for predictive modeling."
+              }
+            ]
+          }
+        },
+        {
+          "artifact_id": "artifact_56b8eca5cc36",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_f500208c2cac",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:18.231432+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 1575
+          },
+          "content": {
+            "results": {
+              "pipeline_report": "**Pipeline Summary Report**\n\n**Data:** No data is available to analyze.\n\n**Insights:** Unfortunately, no insights can be drawn from the current state of our pipeline due to the lack of data.\n\n**Key Findings:**\nNo key findings are available at this time as there is no data to summarize."
+            },
+            "status": "completed",
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Pipeline initialized: Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights."
+              },
+              {
+                "role": "coordinator",
+                "content": "Sequence: The processing sequence involves: (1) Data Retrieval from Mobile app store review APIs, (2) Text Preprocessing to convert unstructured text into structured data, (3) Sentiment Analysis to identify positive/negative emotions, (4) Entity Extraction to identify relevant entities such as users, apps, and features, (5) Feature Identification to extract key characteristics of reviews, and (6) Data Integration to combine extracted data for predictive modeling."
+              },
+              {
+                "role": "coordinator",
+                "content": "Report: **Pipeline Summary Report**\n\n**Data:** No data is available to analyze.\n\n**Insights:** Unfortunately, no insights can be drawn from the current state of our pipeline due to the lack of data.\n\n**Key Findings:**\nNo key findings are available at this time as there is no data to summarize."
+              }
+            ]
+          }
+        },
+        {
+          "artifact_id": "artifact_771fdd972d3f",
+          "trace_id": "trace_b118dc79-38c3-4d28-af48-5efce93f6078",
+          "span_id": "span_f500208c2cac",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:39:18.233119+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 2483
+          },
+          "content": {
+            "task": "Process user feedback data from mobile app reviews",
+            "context": {
+              "pipeline_config": "Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights.",
+              "processing_sequence": "The processing sequence involves: (1) Data Retrieval from Mobile app store review APIs, (2) Text Preprocessing to convert unstructured text into structured data, (3) Sentiment Analysis to identify positive/negative emotions, (4) Entity Extraction to identify relevant entities such as users, apps, and features, (5) Feature Identification to extract key characteristics of reviews, and (6) Data Integration to combine extracted data for predictive modeling."
+            },
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Pipeline initialized: Data source: Mobile app store review APIs (e.g., Google Play Store, Apple App Store), Processing requirement: Extract structured data from unstructured text reviews, including sentiment analysis, entity extraction, and feature identification to enable predictive modeling and user behavior insights."
+              },
+              {
+                "role": "coordinator",
+                "content": "Sequence: The processing sequence involves: (1) Data Retrieval from Mobile app store review APIs, (2) Text Preprocessing to convert unstructured text into structured data, (3) Sentiment Analysis to identify positive/negative emotions, (4) Entity Extraction to identify relevant entities such as users, apps, and features, (5) Feature Identification to extract key characteristics of reviews, and (6) Data Integration to combine extracted data for predictive modeling."
+              },
+              {
+                "role": "coordinator",
+                "content": "Report: **Pipeline Summary Report**\n\n**Data:** No data is available to analyze.\n\n**Insights:** Unfortunately, no insights can be drawn from the current state of our pipeline due to the lack of data.\n\n**Key Findings:**\nNo key findings are available at this time as there is no data to summarize."
+              }
+            ],
+            "results": {
+              "pipeline_report": "**Pipeline Summary Report**\n\n**Data:** No data is available to analyze.\n\n**Insights:** Unfortunately, no insights can be drawn from the current state of our pipeline due to the lack of data.\n\n**Key Findings:**\nNo key findings are available at this time as there is no data to summarize."
+            },
+            "agent_id": "coordinator",
+            "status": "completed"
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:39:18.233678+00:00",
+      "duration_ms": 10242
+    }
+  ],
+  "summary": {
+    "total_spans": 4,
+    "failed_spans": 0,
+    "extra": {},
+    "result": "success",
+    "workflow": "user_feedback_analysis",
+    "agents_executed": 3,
+    "final_result": "**Pipeline Summary Report**\n\n**Data:** No data is available to analyze.\n\n**Insights:** Unfortunately, no insights can be drawn from the current state of our pipeline due to the lack of data.\n\n**Key Findings:**\nNo key findings are available at this time as there is no data to summarize.",
+    "error": "'TraceStorageBackend' object has no attribute 'get_all_traces'",
+    "type": "AttributeError"
+  }
+}

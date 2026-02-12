@@ -1,39 +1,39 @@
 {
-  "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
+  "trace_id": "trace_5aec488a-26ac-44c2-a7f3-437294080a01",
   "trace_type": "agent_execution",
   "status": "completed",
-  "created_at": "2026-02-10T18:42:27.628703+00:00",
-  "completed_at": "2026-02-10T18:42:27.729976+00:00",
+  "created_at": "2026-02-11T21:45:15.888621+00:00",
+  "completed_at": "2026-02-11T21:45:15.990148+00:00",
   "duration_ms": 101,
   "trigger": {
     "type": "a2a_task",
     "source": "demo_system",
     "triggered_by": "demo_system",
-    "triggered_at": "2026-02-10T18:42:27.628522+00:00"
+    "triggered_at": "2026-02-11T21:45:15.888118+00:00"
   },
   "metadata": {
     "agent": "TaskPlannerAgent",
     "task_type": "dict"
   },
-  "root_span_id": null,
+  "root_span_id": "span_22c2d96eac12",
   "spans": [
     {
-      "span_id": "span_88b3203c2f39",
-      "parent_span_id": "span_a48bbe1e40bd",
-      "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
+      "span_id": "span_7f0bde49db17",
+      "parent_span_id": "span_22c2d96eac12",
+      "trace_id": "trace_5aec488a-26ac-44c2-a7f3-437294080a01",
       "name": "LLM Call: call_llm",
       "type": "llm",
       "status": "completed",
-      "start_time": "2026-02-10T18:42:27.628799+00:00",
+      "start_time": "2026-02-11T21:45:15.888758+00:00",
       "agent_metadata": {},
       "steps": [
         {
-          "step_id": "step_d031444a6a1e",
-          "span_id": "span_88b3203c2f39",
+          "step_id": "step_c751fbaac7ea",
+          "span_id": "span_7f0bde49db17",
           "step_type": "decision",
           "name": "LLM Decision: call_llm",
           "status": "completed",
-          "start_time": "2026-02-10T18:42:27.729924+00:00",
+          "start_time": "2026-02-11T21:45:15.990074+00:00",
           "input": {
             "criteria": [
               {
@@ -99,14 +99,14 @@
       ],
       "artifacts": [
         {
-          "artifact_id": "artifact_7420cab71811",
-          "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
-          "span_id": "span_88b3203c2f39",
+          "artifact_id": "artifact_b4e2d80b3752",
+          "trace_id": "trace_5aec488a-26ac-44c2-a7f3-437294080a01",
+          "span_id": "span_7f0bde49db17",
           "name": "LLM Context",
           "artifact_type": "context",
           "content_type": "application/json",
           "metadata": {},
-          "created_at": "2026-02-10T18:42:27.628820+00:00",
+          "created_at": "2026-02-11T21:45:15.888778+00:00",
           "storage": {
             "strategy": "inline",
             "size_bytes": 381
@@ -138,29 +138,29 @@
         }
       ],
       "output": {},
-      "end_time": "2026-02-10T18:42:27.729943+00:00",
+      "end_time": "2026-02-11T21:45:15.990101+00:00",
       "duration_ms": 101
     },
     {
-      "span_id": "span_a48bbe1e40bd",
+      "span_id": "span_22c2d96eac12",
       "parent_span_id": null,
-      "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
+      "trace_id": "trace_5aec488a-26ac-44c2-a7f3-437294080a01",
       "name": "TaskPlannerAgent Execution",
       "type": "agent",
       "status": "completed",
-      "start_time": "2026-02-10T18:42:27.628754+00:00",
+      "start_time": "2026-02-11T21:45:15.888699+00:00",
       "agent_metadata": {},
       "steps": [],
       "artifacts": [
         {
-          "artifact_id": "artifact_fb31a106ee17",
-          "trace_id": "trace_9920558a-2118-401a-8c23-b9bea5754f79",
-          "span_id": "span_a48bbe1e40bd",
+          "artifact_id": "artifact_e4c1fb8e7787",
+          "trace_id": "trace_5aec488a-26ac-44c2-a7f3-437294080a01",
+          "span_id": "span_22c2d96eac12",
           "name": "Pre-Execution Context",
           "artifact_type": "context",
           "content_type": "application/json",
           "metadata": {},
-          "created_at": "2026-02-10T18:42:27.628786+00:00",
+          "created_at": "2026-02-11T21:45:15.888744+00:00",
           "storage": {
             "strategy": "inline",
             "size_bytes": 301
@@ -192,7 +192,7 @@
         }
       ],
       "output": {},
-      "end_time": "2026-02-10T18:42:27.729967+00:00",
+      "end_time": "2026-02-11T21:45:15.990138+00:00",
       "duration_ms": 101
     }
   ],

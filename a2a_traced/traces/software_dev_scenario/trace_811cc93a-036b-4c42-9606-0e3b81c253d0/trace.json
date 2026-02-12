@@ -1,0 +1,143 @@
+{
+  "trace_id": "trace_811cc93a-036b-4c42-9606-0e3b81c253d0",
+  "trace_type": "agent_execution",
+  "status": "failed",
+  "created_at": "2026-02-12T05:31:42.790634+00:00",
+  "completed_at": "2026-02-12T05:31:42.810162+00:00",
+  "duration_ms": 19,
+  "trigger": {
+    "type": "a2a_task",
+    "source": "unknown",
+    "triggered_by": "unknown",
+    "triggered_at": "2026-02-12T05:31:42.790627+00:00"
+  },
+  "metadata": {
+    "agent": "CoordinatorAgent",
+    "task_type": "dict"
+  },
+  "root_span_id": "span_497265880854",
+  "spans": [
+    {
+      "span_id": "span_2cd682c06105",
+      "parent_span_id": "span_497265880854",
+      "trace_id": "trace_811cc93a-036b-4c42-9606-0e3b81c253d0",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "failed",
+      "start_time": "2026-02-12T05:31:42.792532+00:00",
+      "agent_metadata": {},
+      "steps": [],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_bd23d31010be",
+          "trace_id": "trace_811cc93a-036b-4c42-9606-0e3b81c253d0",
+          "span_id": "span_2cd682c06105",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:31:42.792554+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 190
+          },
+          "content": {
+            "prompts": [
+              "Human: Analyze this feature request: Design user authentication for a web application\n\nIdentify key requirements in one sentence."
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_4e8facb5362d",
+          "trace_id": "trace_811cc93a-036b-4c42-9606-0e3b81c253d0",
+          "span_id": "span_2cd682c06105",
+          "name": "LLM Error",
+          "artifact_type": "error",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:31:42.809132+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 81
+          },
+          "content": {
+            "error": "model 'llama2' not found (status code: 404)",
+            "type": "ResponseError"
+          }
+        }
+      ],
+      "output": {},
+      "error": {
+        "message": "model 'llama2' not found (status code: 404)",
+        "type": "ResponseError"
+      },
+      "end_time": "2026-02-12T05:31:42.809143+00:00",
+      "duration_ms": 16
+    },
+    {
+      "span_id": "span_497265880854",
+      "parent_span_id": null,
+      "trace_id": "trace_811cc93a-036b-4c42-9606-0e3b81c253d0",
+      "name": "CoordinatorAgent Execution",
+      "type": "agent",
+      "status": "failed",
+      "start_time": "2026-02-12T05:31:42.790669+00:00",
+      "agent_metadata": {},
+      "steps": [],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_5141824260ab",
+          "trace_id": "trace_811cc93a-036b-4c42-9606-0e3b81c253d0",
+          "span_id": "span_497265880854",
+          "name": "Chain Error",
+          "artifact_type": "error",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:31:42.809385+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 81
+          },
+          "content": {
+            "error": "model 'llama2' not found (status code: 404)",
+            "type": "ResponseError"
+          }
+        },
+        {
+          "artifact_id": "artifact_4cad950cd53d",
+          "trace_id": "trace_811cc93a-036b-4c42-9606-0e3b81c253d0",
+          "span_id": "span_497265880854",
+          "name": "Chain Error",
+          "artifact_type": "error",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:31:42.809663+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 81
+          },
+          "content": {
+            "error": "model 'llama2' not found (status code: 404)",
+            "type": "ResponseError"
+          }
+        }
+      ],
+      "output": {},
+      "error": {
+        "message": "model 'llama2' not found (status code: 404)",
+        "type": "ResponseError"
+      },
+      "end_time": "2026-02-12T05:31:42.809798+00:00",
+      "duration_ms": 19
+    }
+  ],
+  "summary": {
+    "total_spans": 2,
+    "failed_spans": 2,
+    "extra": {},
+    "error": "model 'llama2' not found (status code: 404)",
+    "type": "ResponseError"
+  }
+}

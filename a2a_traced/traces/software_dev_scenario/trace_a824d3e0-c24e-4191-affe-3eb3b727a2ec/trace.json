@@ -1,0 +1,541 @@
+{
+  "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+  "trace_type": "agent_execution",
+  "status": "completed",
+  "created_at": "2026-02-12T05:43:20.998335+00:00",
+  "completed_at": "2026-02-12T05:43:34.160214+00:00",
+  "duration_ms": 13161,
+  "trigger": {
+    "type": "a2a_task",
+    "source": "unknown",
+    "triggered_by": "unknown",
+    "triggered_at": "2026-02-12T05:43:20.998330+00:00"
+  },
+  "metadata": {
+    "agent": "CoordinatorAgent",
+    "task_type": "dict"
+  },
+  "root_span_id": "span_560030197cc4",
+  "spans": [
+    {
+      "span_id": "span_009c1aa66fc9",
+      "parent_span_id": "span_560030197cc4",
+      "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-12T05:43:20.999883+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_c78c32171307",
+          "span_id": "span_009c1aa66fc9",
+          "step_type": "decision",
+          "name": "LLM Decision",
+          "status": "completed",
+          "start_time": "2026-02-12T05:43:22.912348+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection",
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ],
+            "final_score": 0.5,
+            "decision_logic": {
+              "reasoning": "The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection",
+              "criteria": [
+                {
+                  "factor": "llm_analysis",
+                  "score": 0.5,
+                  "weight": 1.0,
+                  "reasoning": "Parsed from LLM response"
+                }
+              ],
+              "final_score": 0.5
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_92c4d343f624",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_009c1aa66fc9",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:20.999899+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 190
+          },
+          "content": {
+            "prompts": [
+              "Human: Analyze this feature request: Design user authentication for a web application\n\nIdentify key requirements in one sentence."
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_a0878f10306e",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_009c1aa66fc9",
+          "name": "LLM Response",
+          "artifact_type": "response",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:22.911476+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 957
+          },
+          "content": {
+            "text": "The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards.",
+            "context": {
+              "prompts": [
+                "Human: Analyze this feature request: Design user authentication for a web application\n\nIdentify key requirements in one sentence."
+              ],
+              "model": "ChatOllama",
+              "run_id": "019c5060-18a7-72a2-990d-b059ccf851c6",
+              "parent_run_id": null,
+              "tags": [],
+              "metadata": {
+                "langgraph_step": 1,
+                "langgraph_node": "analyze_task",
+                "langgraph_triggers": [
+                  "branch:to:analyze_task"
+                ],
+                "langgraph_path": [
+                  "__pregel_pull",
+                  "analyze_task"
+                ],
+                "langgraph_checkpoint_ns": "analyze_task:ba3d2491-2411-26a1-033a-d172056d3b2f",
+                "checkpoint_ns": "analyze_task:ba3d2491-2411-26a1-033a-d172056d3b2f",
+                "ls_provider": "ollama",
+                "ls_model_name": "llama3.1:8b",
+                "ls_model_type": "chat",
+                "ls_temperature": 0.7
+              }
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:43:22.912371+00:00",
+      "duration_ms": 1912
+    },
+    {
+      "span_id": "span_2a2c55331ebc",
+      "parent_span_id": "span_560030197cc4",
+      "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-12T05:43:22.915531+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_4dda9a41da39",
+          "span_id": "span_2a2c55331ebc",
+          "step_type": "decision",
+          "name": "LLM Decision",
+          "status": "completed",
+          "start_time": "2026-02-12T05:43:32.387040+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "a solution architect or technical lead) will be responsible for designing and implementing the user authentication system, ensuring it integrates with existing infrastructure and meets business requirements",
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ],
+            "final_score": 0.5,
+            "decision_logic": {
+              "reasoning": "a solution architect or technical lead) will be responsible for designing and implementing the user authentication system, ensuring it integrates with existing infrastructure and meets business requirements",
+              "criteria": [
+                {
+                  "factor": "llm_analysis",
+                  "score": 0.5,
+                  "weight": 1.0,
+                  "reasoning": "Parsed from LLM response"
+                }
+              ],
+              "final_score": 0.5
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_3ebb693c1d3e",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_2a2c55331ebc",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:22.915578+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 440
+          },
+          "content": {
+            "prompts": [
+              "Human: Given requirements: The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards.\n\nWhich specialists should work on this? List: researcher, security analyst, or implementation planner."
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_bdf7723da5d2",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_2a2c55331ebc",
+          "name": "LLM Response",
+          "artifact_type": "response",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:32.385967+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 2243
+          },
+          "content": {
+            "text": "Based on the requirements, I would recommend involving the following specialists:\n\n1. **Security Analyst**: A security analyst is responsible for assessing the security risks of a system and identifying vulnerabilities. They will be crucial in designing a secure user authentication system that meets relevant security standards.\n2. **Implementation Planner**: An implementation planner (also known as a solution architect or technical lead) will be responsible for designing and implementing the user authentication system, ensuring it integrates with existing infrastructure and meets business requirements.\n\nWhile a researcher may have some insight into the latest security trends and technologies, they are not typically involved in the design and implementation of specific systems like user authentication. Their focus is usually on researching and developing new ideas and concepts.\n\nSo, to summarize:\n\n* Security Analyst: Designs and implements secure user authentication system\n* Implementation Planner (Solution Architect/Technical Lead): Oversees the implementation and ensures it meets business requirements\n\nNote that a researcher might be consulted as an external expert or for specific security-related tasks, but their primary role is not in designing and implementing systems.",
+            "context": {
+              "prompts": [
+                "Human: Given requirements: The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards.\n\nWhich specialists should work on this? List: researcher, security analyst, or implementation planner."
+              ],
+              "model": "ChatOllama",
+              "run_id": "019c5060-2023-7362-9fe6-d99f6ac13f4c",
+              "parent_run_id": null,
+              "tags": [],
+              "metadata": {
+                "langgraph_step": 2,
+                "langgraph_node": "delegate",
+                "langgraph_triggers": [
+                  "branch:to:delegate"
+                ],
+                "langgraph_path": [
+                  "__pregel_pull",
+                  "delegate"
+                ],
+                "langgraph_checkpoint_ns": "delegate:ff8c00b0-cba4-a157-f576-808171d8070b",
+                "checkpoint_ns": "delegate:ff8c00b0-cba4-a157-f576-808171d8070b",
+                "ls_provider": "ollama",
+                "ls_model_name": "llama3.1:8b",
+                "ls_model_type": "chat",
+                "ls_temperature": 0.7
+              }
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:43:32.387130+00:00",
+      "duration_ms": 9471
+    },
+    {
+      "span_id": "span_f80ca1dd2d6f",
+      "parent_span_id": "span_560030197cc4",
+      "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-12T05:43:32.394372+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_355a56c101ee",
+          "span_id": "span_f80ca1dd2d6f",
+          "step_type": "decision",
+          "name": "LLM Decision",
+          "status": "completed",
+          "start_time": "2026-02-12T05:43:34.156760+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "There is no existing feature design to summarize. The text appears to be a template or checklist for a feature design, but it does not contain any actual information about a specific feature.",
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ],
+            "final_score": 0.5,
+            "decision_logic": {
+              "reasoning": "There is no existing feature design to summarize. The text appears to be a template or checklist for a feature design, but it does not contain any actual information about a specific feature.",
+              "criteria": [
+                {
+                  "factor": "llm_analysis",
+                  "score": 0.5,
+                  "weight": 1.0,
+                  "reasoning": "Parsed from LLM response"
+                }
+              ],
+              "final_score": 0.5
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_c23c18ece623",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_f80ca1dd2d6f",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:32.394423+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 183
+          },
+          "content": {
+            "prompts": [
+              "Human: Summarize this feature design in 2 sentences:\n\nResearch: No research\nSecurity: No security analysis\nPlan: No plan"
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_b9c74a42e9b5",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_f80ca1dd2d6f",
+          "name": "LLM Response",
+          "artifact_type": "response",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:34.156447+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 877
+          },
+          "content": {
+            "text": "There is no existing feature design to summarize. The text appears to be a template or checklist for a feature design, but it does not contain any actual information about a specific feature.",
+            "context": {
+              "prompts": [
+                "Human: Summarize this feature design in 2 sentences:\n\nResearch: No research\nSecurity: No security analysis\nPlan: No plan"
+              ],
+              "model": "ChatOllama",
+              "run_id": "019c5060-4529-75e0-808b-e2cca0c598f7",
+              "parent_run_id": null,
+              "tags": [],
+              "metadata": {
+                "langgraph_step": 3,
+                "langgraph_node": "aggregate",
+                "langgraph_triggers": [
+                  "branch:to:aggregate"
+                ],
+                "langgraph_path": [
+                  "__pregel_pull",
+                  "aggregate"
+                ],
+                "langgraph_checkpoint_ns": "aggregate:4015719c-1357-866e-bf9b-5d3ef47506a2",
+                "checkpoint_ns": "aggregate:4015719c-1357-866e-bf9b-5d3ef47506a2",
+                "ls_provider": "ollama",
+                "ls_model_name": "llama3.1:8b",
+                "ls_model_type": "chat",
+                "ls_temperature": 0.7
+              }
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:43:34.156798+00:00",
+      "duration_ms": 1762
+    },
+    {
+      "span_id": "span_560030197cc4",
+      "parent_span_id": null,
+      "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+      "name": "CoordinatorAgent Execution",
+      "type": "agent",
+      "status": "completed",
+      "start_time": "2026-02-12T05:43:20.998370+00:00",
+      "agent_metadata": {},
+      "steps": [],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_4792fdf93db5",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_560030197cc4",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:22.913149+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 599
+          },
+          "content": {
+            "context": {
+              "requirements": "The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards."
+            },
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Requirements: The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards."
+              }
+            ]
+          }
+        },
+        {
+          "artifact_id": "artifact_6d317d943844",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_560030197cc4",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:32.389114+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 3287
+          },
+          "content": {
+            "context": {
+              "requirements": "The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards.",
+              "delegation_plan": "Based on the requirements, I would recommend involving the following specialists:\n\n1. **Security Analyst**: A security analyst is responsible for assessing the security risks of a system and identifying vulnerabilities. They will be crucial in designing a secure user authentication system that meets relevant security standards.\n2. **Implementation Planner**: An implementation planner (also known as a solution architect or technical lead) will be responsible for designing and implementing the user authentication system, ensuring it integrates with existing infrastructure and meets business requirements.\n\nWhile a researcher may have some insight into the latest security trends and technologies, they are not typically involved in the design and implementation of specific systems like user authentication. Their focus is usually on researching and developing new ideas and concepts.\n\nSo, to summarize:\n\n* Security Analyst: Designs and implements secure user authentication system\n* Implementation Planner (Solution Architect/Technical Lead): Oversees the implementation and ensures it meets business requirements\n\nNote that a researcher might be consulted as an external expert or for specific security-related tasks, but their primary role is not in designing and implementing systems."
+            },
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Requirements: The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards."
+              },
+              {
+                "role": "coordinator",
+                "content": "Delegating to: Based on the requirements, I would recommend involving the following specialists:\n\n1. **Security Analyst**: A security analyst is responsible for assessing the security risks of a system and identifying vulnerabilities. They will be crucial in designing a secure user authentication system that meets relevant security standards.\n2. **Implementation Planner**: An implementation planner (also known as a solution architect or technical lead) will be responsible for designing and implementing the user authentication system, ensuring it integrates with existing infrastructure and meets business requirements.\n\nWhile a researcher may have some insight into the latest security trends and technologies, they are not typically involved in the design and implementation of specific systems like user authentication. Their focus is usually on researching and developing new ideas and concepts.\n\nSo, to summarize:\n\n* Security Analyst: Designs and implements secure user authentication system\n* Implementation Planner (Solution Architect/Technical Lead): Oversees the implementation and ensures it meets business requirements\n\nNote that a researcher might be consulted as an external expert or for specific security-related tasks, but their primary role is not in designing and implementing systems."
+              }
+            ]
+          }
+        },
+        {
+          "artifact_id": "artifact_1461276eeac8",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_560030197cc4",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:34.157843+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 2165
+          },
+          "content": {
+            "results": {
+              "final_summary": "There is no existing feature design to summarize. The text appears to be a template or checklist for a feature design, but it does not contain any actual information about a specific feature."
+            },
+            "status": "completed",
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Requirements: The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards."
+              },
+              {
+                "role": "coordinator",
+                "content": "Delegating to: Based on the requirements, I would recommend involving the following specialists:\n\n1. **Security Analyst**: A security analyst is responsible for assessing the security risks of a system and identifying vulnerabilities. They will be crucial in designing a secure user authentication system that meets relevant security standards.\n2. **Implementation Planner**: An implementation planner (also known as a solution architect or technical lead) will be responsible for designing and implementing the user authentication system, ensuring it integrates with existing infrastructure and meets business requirements.\n\nWhile a researcher may have some insight into the latest security trends and technologies, they are not typically involved in the design and implementation of specific systems like user authentication. Their focus is usually on researching and developing new ideas and concepts.\n\nSo, to summarize:\n\n* Security Analyst: Designs and implements secure user authentication system\n* Implementation Planner (Solution Architect/Technical Lead): Oversees the implementation and ensures it meets business requirements\n\nNote that a researcher might be consulted as an external expert or for specific security-related tasks, but their primary role is not in designing and implementing systems."
+              },
+              {
+                "role": "coordinator",
+                "content": "Summary: There is no existing feature design to summarize. The text appears to be a template or checklist for a feature design, but it does not contain any actual information about a specific feature."
+              }
+            ]
+          }
+        },
+        {
+          "artifact_id": "artifact_b21a3c99346c",
+          "trace_id": "trace_a824d3e0-c24e-4191-affe-3eb3b727a2ec",
+          "span_id": "span_560030197cc4",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:43:34.159490+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 3862
+          },
+          "content": {
+            "task": "Design user authentication for a web application",
+            "context": {
+              "requirements": "The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards.",
+              "delegation_plan": "Based on the requirements, I would recommend involving the following specialists:\n\n1. **Security Analyst**: A security analyst is responsible for assessing the security risks of a system and identifying vulnerabilities. They will be crucial in designing a secure user authentication system that meets relevant security standards.\n2. **Implementation Planner**: An implementation planner (also known as a solution architect or technical lead) will be responsible for designing and implementing the user authentication system, ensuring it integrates with existing infrastructure and meets business requirements.\n\nWhile a researcher may have some insight into the latest security trends and technologies, they are not typically involved in the design and implementation of specific systems like user authentication. Their focus is usually on researching and developing new ideas and concepts.\n\nSo, to summarize:\n\n* Security Analyst: Designs and implements secure user authentication system\n* Implementation Planner (Solution Architect/Technical Lead): Oversees the implementation and ensures it meets business requirements\n\nNote that a researcher might be consulted as an external expert or for specific security-related tasks, but their primary role is not in designing and implementing systems."
+            },
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Requirements: The key requirement for designing user authentication for the web application is to implement a secure system that allows users to create and manage their accounts, while also ensuring data protection and compliance with relevant security standards."
+              },
+              {
+                "role": "coordinator",
+                "content": "Delegating to: Based on the requirements, I would recommend involving the following specialists:\n\n1. **Security Analyst**: A security analyst is responsible for assessing the security risks of a system and identifying vulnerabilities. They will be crucial in designing a secure user authentication system that meets relevant security standards.\n2. **Implementation Planner**: An implementation planner (also known as a solution architect or technical lead) will be responsible for designing and implementing the user authentication system, ensuring it integrates with existing infrastructure and meets business requirements.\n\nWhile a researcher may have some insight into the latest security trends and technologies, they are not typically involved in the design and implementation of specific systems like user authentication. Their focus is usually on researching and developing new ideas and concepts.\n\nSo, to summarize:\n\n* Security Analyst: Designs and implements secure user authentication system\n* Implementation Planner (Solution Architect/Technical Lead): Oversees the implementation and ensures it meets business requirements\n\nNote that a researcher might be consulted as an external expert or for specific security-related tasks, but their primary role is not in designing and implementing systems."
+              },
+              {
+                "role": "coordinator",
+                "content": "Summary: There is no existing feature design to summarize. The text appears to be a template or checklist for a feature design, but it does not contain any actual information about a specific feature."
+              }
+            ],
+            "results": {
+              "final_summary": "There is no existing feature design to summarize. The text appears to be a template or checklist for a feature design, but it does not contain any actual information about a specific feature."
+            },
+            "agent_id": "coordinator",
+            "status": "completed"
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:43:34.160178+00:00",
+      "duration_ms": 13161
+    }
+  ],
+  "summary": {
+    "total_spans": 4,
+    "failed_spans": 0,
+    "extra": {},
+    "result": "success"
+  }
+}
