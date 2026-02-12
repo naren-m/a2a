@@ -8,7 +8,7 @@ PYTEST := $(VENV)/bin/pytest
 AGENT_TRACER_DIR := $(shell cd .. && pwd)
 PROJECT_DIR := $(shell pwd)
 
-.PHONY: help venv install demo test test-unit test-integration test-imports export-jaeger send-to-jaeger jaeger-ui clean clean-all
+.PHONY: help venv install demo test test-unit test-integration test-imports export-jaeger send-to-jaeger jaeger-ui check-ollama install-multi-agent clean clean-all
 
 help:
 	@echo "A2A Traced - Available Commands"
@@ -23,6 +23,8 @@ help:
 	@echo "make export-jaeger - Export traces to Jaeger JSON format"
 	@echo "make send-to-jaeger - Send traces to Jaeger UI (via Zipkin)"
 	@echo "make jaeger-ui     - Start Jaeger UI (requires Docker)"
+	@echo "make install-multi-agent - Install LangGraph and Ollama dependencies"
+	@echo "make check-ollama  - Verify Ollama setup for multi-agent examples"
 	@echo "make clean         - Clean traces and cache"
 	@echo "make clean-all     - Clean everything including venv"
 
@@ -149,6 +151,19 @@ jaeger-ui:
 		echo "" && \
 		echo "Jaeger UI: http://localhost:16686") || \
 		echo "✗ Failed to start Jaeger. Make sure Docker is installed and running."
+
+# Install multi-agent dependencies
+install-multi-agent: install
+	@echo "Installing LangGraph and Ollama dependencies..."
+	@$(PIP) install -r examples/multi_agent/requirements.txt
+	@echo "✓ Multi-agent dependencies installed"
+	@echo ""
+	@echo "Next: Run 'make check-ollama' to verify Ollama is ready"
+
+# Check Ollama setup
+check-ollama: venv
+	@echo "Checking Ollama setup..."
+	@PYTHONPATH="$(AGENT_TRACER_DIR):$(PROJECT_DIR)" $(PYTHON) examples/multi_agent/ollama_setup.py
 
 # Clean traces and cache
 clean:
