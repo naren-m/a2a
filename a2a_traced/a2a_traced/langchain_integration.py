@@ -88,11 +88,18 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
     crash the agent execution.
     """
 
-    def __init__(self):
-        """Initialize callback with internal state for span management."""
+    def __init__(self, auto_parse_decisions: bool = True):
+        """Initialize callback with internal state for span management.
+
+        Args:
+            auto_parse_decisions: If True, parse LLM responses into AgentDecision.
+                                If False, just log raw response without parsing.
+        """
         super().__init__()
+        self.auto_parse_decisions = auto_parse_decisions
         self._active_spans: List[str] = []  # Stack-based span tracking
         self._run_id_to_span: Dict[str, str] = {}  # Map run_id to span_id
+        self._llm_context: Optional[Dict[str, Any]] = None  # Store current LLM context
 
     def on_chain_start(
         self,
@@ -189,6 +196,16 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
         try:
             model_name = serialized.get("name", "unknown_llm")
 
+            # Store LLM context for use in on_llm_end
+            self._llm_context = {
+                "prompts": prompts,
+                "model": model_name,
+                "run_id": str(run_id),
+                "parent_run_id": str(parent_run_id) if parent_run_id else None,
+                "tags": tags or [],
+                "metadata": metadata or {},
+            }
+
             # Push span for LLM call
             span_id = push_span(
                 span_name=model_name,
@@ -215,7 +232,7 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
         run_id: Any,
         **kwargs: Any,
     ) -> None:
-        """Capture LLM call end and parse response into AgentDecision.
+        """Capture LLM call end and optionally parse response into AgentDecision.
 
         Args:
             response: LLM response with generations
@@ -227,11 +244,17 @@ class ComprehensiveTracingCallback(BaseCallbackHandler):
                 if len(response.generations[0]) > 0:
                     response_text = response.generations[0][0].text
 
-                    # Parse into AgentDecision
-                    decision = _parse_decision_from_text(response_text)
+                    if self.auto_parse_decisions:
+                        # Parse into AgentDecision
+                        decision = _parse_decision_from_text(response_text)
+                        # Store decision in span (could be enhanced to update span attributes)
+                        # For now, just parse to validate the logic works
+                    else:
+                        # Just log raw response without parsing
+                        pass
 
-                    # Store decision in span (could be enhanced to update span attributes)
-                    # For now, just parse to validate the logic works
+            # Clear LLM context after processing response
+            self._llm_context = None
 
             # Pop the span for this LLM call
             if str(run_id) in self._run_id_to_span:
