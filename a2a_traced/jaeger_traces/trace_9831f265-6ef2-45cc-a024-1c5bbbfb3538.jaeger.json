@@ -1,0 +1,144 @@
+{
+  "data": [
+    {
+      "traceID": "7e4e2a2a71d732ec43c89baf90f024d6",
+      "spans": [
+        {
+          "traceID": "7e4e2a2a71d732ec43c89baf90f024d6",
+          "spanID": "97266ee598b8144c",
+          "operationName": "LLM Call: call_llm",
+          "references": [
+            {
+              "refType": "CHILD_OF",
+              "traceID": "7e4e2a2a71d732ec43c89baf90f024d6",
+              "spanID": "4090d1803a33ebf5"
+            }
+          ],
+          "startTime": 1770845959437646,
+          "duration": 101000,
+          "tags": [
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "llm"
+            },
+            {
+              "key": "status",
+              "type": "string",
+              "value": "completed"
+            }
+          ],
+          "logs": [
+            {
+              "timestamp": 1770845959538858,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "step: LLM Decision: call_llm"
+                },
+                {
+                  "key": "step_type",
+                  "type": "string",
+                  "value": "decision"
+                },
+                {
+                  "key": "status",
+                  "type": "string",
+                  "value": "completed"
+                },
+                {
+                  "key": "output",
+                  "type": "string",
+                  "value": "{\"reasoning\": \"The task is complex and requires breaking down into smaller steps. Parallel execution of subtasks will improve efficiency.\", \"criteria\": [{\"factor\": \"task_complexity\", \"score\": 0.9, \"weight\": 0.4}, {\"factor\": \"time_constraints\", \"score\": 0.8, \"weight\": 0.3}, {\"factor\": \"resource_availability\", \"score\": 0.9, \"weight\": 0.3}], \"final_score\": 0.87, \"decision_logic\": {\"reasoning\": \"The task is complex and requires breaking down into smaller steps. Parallel execution of subtasks will im"
+                }
+              ]
+            },
+            {
+              "timestamp": 1770845959437670,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "artifact: LLM Context"
+                },
+                {
+                  "key": "artifact_type",
+                  "type": "string",
+                  "value": "context"
+                },
+                {
+                  "key": "content_type",
+                  "type": "string",
+                  "value": "application/json"
+                }
+              ]
+            }
+          ],
+          "processID": "p1"
+        },
+        {
+          "traceID": "7e4e2a2a71d732ec43c89baf90f024d6",
+          "spanID": "4090d1803a33ebf5",
+          "operationName": "TaskPlannerAgent Execution",
+          "references": [],
+          "startTime": 1770845959437588,
+          "duration": 101000,
+          "tags": [
+            {
+              "key": "span.kind",
+              "type": "string",
+              "value": "agent"
+            },
+            {
+              "key": "status",
+              "type": "string",
+              "value": "completed"
+            }
+          ],
+          "logs": [
+            {
+              "timestamp": 1770845959437632,
+              "fields": [
+                {
+                  "key": "event",
+                  "type": "string",
+                  "value": "artifact: Pre-Execution Context"
+                },
+                {
+                  "key": "artifact_type",
+                  "type": "string",
+                  "value": "context"
+                },
+                {
+                  "key": "content_type",
+                  "type": "string",
+                  "value": "application/json"
+                }
+              ]
+            }
+          ],
+          "processID": "p1"
+        }
+      ],
+      "processes": {
+        "p1": {
+          "serviceName": "a2a-agent",
+          "tags": [
+            {
+              "key": "trace_type",
+              "type": "string",
+              "value": "agent_execution"
+            },
+            {
+              "key": "agent",
+              "type": "string",
+              "value": "TaskPlannerAgent"
+            }
+          ]
+        }
+      },
+      "warnings": null
+    }
+  ]
+}

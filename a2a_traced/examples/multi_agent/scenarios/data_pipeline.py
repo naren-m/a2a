@@ -14,6 +14,7 @@ from typing import Dict, Any
 from langgraph.graph import StateGraph, END
 
 from a2a_traced.decorators import traced_agent
+from a2a_traced.workflow import traced_workflow
 from examples.multi_agent.base_agent import BaseLangGraphAgent, MultiAgentState
 from agent_tracer import TraceClient
 from agent_tracer.storage import TraceStorageBackend
@@ -266,20 +267,19 @@ async def run_data_pipeline_scenario():
     storage = TraceStorageBackend(db_conn=None, storage_dir="traces/data_pipeline_scenario")
     trace_client = TraceClient(storage)
 
-    # Start main trace
-    trace_id = trace_client.start_trace(
-        trigger_type="multi_agent_workflow",
-        triggered_by="data_pipeline_scenario",
+    # Use traced_workflow for unified multi-agent tracing
+    async with traced_workflow(
+        trace_client,
+        workflow_name="Data Pipeline Workflow",
         metadata={
             "scenario": "user_feedback_analysis",
             "agents": ["coordinator", "data_fetch", "data_analysis"],
-            "workflow_type": "data_processing_pipeline"
+            "workflow_type": "data_processing_pipeline",
+            "task": "Process user feedback data from mobile app reviews"
         }
-    )
+    ) as trace_id:
+        print(f"Started trace: {trace_id}")
 
-    print(f"Started trace: {trace_id}")
-
-    try:
         # Apply @traced_agent decorator to create traced instances
         TracedCoordinator = traced_agent(trace_client)(CoordinatorAgent)
         TracedDataFetch = traced_agent(trace_client)(DataFetchAgent)
@@ -338,21 +338,11 @@ async def run_data_pipeline_scenario():
         })
         print(f"Report: {final_result['results'].get('pipeline_report', 'N/A')}")
 
-        # Complete trace
-        trace_client.complete_trace(
-            status="completed",
-            summary={
-                "workflow": "user_feedback_analysis",
-                "agents_executed": 3,
-                "final_result": final_result["results"].get("pipeline_report", "")
-            }
-        )
-
         print(f"\n✓ Trace completed: {trace_id}")
 
         # Export to Jaeger
         print("\n=== Exporting to Jaeger ===")
-        exporter = ZipkinExporter(service_name="data-pipeline-agents")
+        exporter = ZipkinExporter(service_name="data-pipeline")
 
         # Get all traces from storage directory
         import json
@@ -375,15 +365,6 @@ async def run_data_pipeline_scenario():
             "final_result": final_result,
             "status": "success"
         }
-
-    except Exception as e:
-        # Handle errors
-        trace_client.complete_trace(
-            status="failed",
-            summary={"error": str(e), "type": type(e).__name__}
-        )
-        print(f"\n✗ Pipeline failed: {e}")
-        raise
 
 
 # ==============================================================================

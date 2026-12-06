@@ -1,0 +1,8 @@
+include README.md
+include LICENSE
+include QUICKSTART.md
+recursive-include a2a *.py
+recursive-exclude * __pycache__
+recursive-exclude * *.py[co]
+recursive-exclude tests *
+recursive-exclude examples *

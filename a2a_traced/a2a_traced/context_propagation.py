@@ -93,3 +93,13 @@ def get_span_stack() -> List[str]:
 
     # Return a copy to prevent external mutation
     return stack.copy()
+
+
+def clear_trace_context() -> None:
+    """Clear all trace context (trace ID and span stack).
+
+    This should be called when a workflow completes to ensure
+    clean context for the next workflow.
+    """
+    _current_trace_id.set(None)
+    _span_stack.set(None)

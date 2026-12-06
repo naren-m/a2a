@@ -1,0 +1,547 @@
+{
+  "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+  "trace_type": "agent_execution",
+  "status": "failed",
+  "created_at": "2026-02-12T05:35:44.252429+00:00",
+  "completed_at": "2026-02-12T05:35:56.472870+00:00",
+  "duration_ms": 12220,
+  "trigger": {
+    "type": "a2a_task",
+    "source": "unknown",
+    "triggered_by": "unknown",
+    "triggered_at": "2026-02-12T05:35:44.252411+00:00"
+  },
+  "metadata": {
+    "agent": "CoordinatorAgent",
+    "task_type": "dict"
+  },
+  "root_span_id": "span_d670170fc231",
+  "spans": [
+    {
+      "span_id": "span_d6626b3a9877",
+      "parent_span_id": "span_d670170fc231",
+      "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-12T05:35:44.256040+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_ace485adfe0f",
+          "span_id": "span_d6626b3a9877",
+          "step_type": "decision",
+          "name": "LLM Decision",
+          "status": "completed",
+          "start_time": "2026-02-12T05:35:45.672857+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application.",
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ],
+            "final_score": 0.5,
+            "decision_logic": {
+              "reasoning": "The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application.",
+              "criteria": [
+                {
+                  "factor": "llm_analysis",
+                  "score": 0.5,
+                  "weight": 1.0,
+                  "reasoning": "Parsed from LLM response"
+                }
+              ],
+              "final_score": 0.5
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_875d9e3d3901",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_d6626b3a9877",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:44.256084+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 190
+          },
+          "content": {
+            "prompts": [
+              "Human: Analyze this feature request: Design user authentication for a web application\n\nIdentify key requirements in one sentence."
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_ab37ae5ea537",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_d6626b3a9877",
+          "name": "LLM Response",
+          "artifact_type": "response",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:45.672503+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 862
+          },
+          "content": {
+            "text": "The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application.",
+            "context": {
+              "prompts": [
+                "Human: Analyze this feature request: Design user authentication for a web application\n\nIdentify key requirements in one sentence."
+              ],
+              "model": "ChatOllama",
+              "run_id": "019c5059-207f-75f1-87a5-92f815e88a67",
+              "parent_run_id": null,
+              "tags": [],
+              "metadata": {
+                "langgraph_step": 1,
+                "langgraph_node": "analyze_task",
+                "langgraph_triggers": [
+                  "branch:to:analyze_task"
+                ],
+                "langgraph_path": [
+                  "__pregel_pull",
+                  "analyze_task"
+                ],
+                "langgraph_checkpoint_ns": "analyze_task:8af9e5b7-9bc5-286f-52c6-75115d207ccc",
+                "checkpoint_ns": "analyze_task:8af9e5b7-9bc5-286f-52c6-75115d207ccc",
+                "ls_provider": "ollama",
+                "ls_model_name": "llama3.1:8b",
+                "ls_model_type": "chat",
+                "ls_temperature": 0.7
+              }
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:35:45.672901+00:00",
+      "duration_ms": 1416
+    },
+    {
+      "span_id": "span_13263bf0f6eb",
+      "parent_span_id": "span_d670170fc231",
+      "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-12T05:35:45.677176+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_b6c9fbe5a0b0",
+          "span_id": "span_13263bf0f6eb",
+          "step_type": "decision",
+          "name": "LLM Decision",
+          "status": "completed",
+          "start_time": "2026-02-12T05:35:54.669123+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "intended and identifying any bugs or security vulnerabilities",
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ],
+            "final_score": 0.5,
+            "decision_logic": {
+              "reasoning": "intended and identifying any bugs or security vulnerabilities",
+              "criteria": [
+                {
+                  "factor": "llm_analysis",
+                  "score": 0.5,
+                  "weight": 1.0,
+                  "reasoning": "Parsed from LLM response"
+                }
+              ],
+              "final_score": 0.5
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_633364e4570a",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_13263bf0f6eb",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:45.677255+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 345
+          },
+          "content": {
+            "prompts": [
+              "Human: Given requirements: The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application.\n\nWhich specialists should work on this? List: researcher, security analyst, or implementation planner."
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_07d78441b95b",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_13263bf0f6eb",
+          "name": "LLM Response",
+          "artifact_type": "response",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:54.668221+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 2041
+          },
+          "content": {
+            "text": "Based on the given requirements, here's a list of specialists who would be essential for creating a secure and efficient account management system:\n\n1. **Security Analyst**: This specialist will ensure that the system is designed with security in mind from the ground up. They'll analyze potential vulnerabilities and implement measures to prevent them.\n2. **Implementation Planner/Software Developer**: This person will design, develop, and test the system's functionality, ensuring it meets the requirements for user registration, login, and account management.\n3. **Quality Assurance (QA) Tester**: Although not listed among your options, a QA tester is also crucial in verifying that the system works as intended and identifying any bugs or security vulnerabilities.\n\nWhile a **Researcher** might be helpful in understanding emerging trends and technologies related to account management systems, their primary role would be more focused on researching new concepts rather than implementing a specific solution.\n\nAn **Implementation Planner**, while essential for planning and coordinating the development process, is not typically involved in designing or developing the system itself.",
+            "context": {
+              "prompts": [
+                "Human: Given requirements: The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application.\n\nWhich specialists should work on this? List: researcher, security analyst, or implementation planner."
+              ],
+              "model": "ChatOllama",
+              "run_id": "019c5059-260c-7a10-a999-247c9f45cab3",
+              "parent_run_id": null,
+              "tags": [],
+              "metadata": {
+                "langgraph_step": 2,
+                "langgraph_node": "delegate",
+                "langgraph_triggers": [
+                  "branch:to:delegate"
+                ],
+                "langgraph_path": [
+                  "__pregel_pull",
+                  "delegate"
+                ],
+                "langgraph_checkpoint_ns": "delegate:a2360336-fafc-94db-0dc6-1cba4047e8dd",
+                "checkpoint_ns": "delegate:a2360336-fafc-94db-0dc6-1cba4047e8dd",
+                "ls_provider": "ollama",
+                "ls_model_name": "llama3.1:8b",
+                "ls_model_type": "chat",
+                "ls_temperature": 0.7
+              }
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:35:54.669199+00:00",
+      "duration_ms": 8992
+    },
+    {
+      "span_id": "span_5f02e80abcb0",
+      "parent_span_id": "span_d670170fc231",
+      "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+      "name": "ChatOllama",
+      "type": "llm",
+      "status": "completed",
+      "start_time": "2026-02-12T05:35:54.676255+00:00",
+      "agent_metadata": {},
+      "steps": [
+        {
+          "step_id": "step_40e0a96486c5",
+          "span_id": "span_5f02e80abcb0",
+          "step_type": "decision",
+          "name": "LLM Decision",
+          "status": "completed",
+          "start_time": "2026-02-12T05:35:56.464590+00:00",
+          "input": {
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ]
+          },
+          "output": {
+            "reasoning": "it lacks any actual content",
+            "criteria": [
+              {
+                "factor": "llm_analysis",
+                "score": 0.5,
+                "weight": 1.0,
+                "reasoning": "Parsed from LLM response"
+              }
+            ],
+            "final_score": 0.5,
+            "decision_logic": {
+              "reasoning": "it lacks any actual content",
+              "criteria": [
+                {
+                  "factor": "llm_analysis",
+                  "score": 0.5,
+                  "weight": 1.0,
+                  "reasoning": "Parsed from LLM response"
+                }
+              ],
+              "final_score": 0.5
+            }
+          }
+        }
+      ],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_5d639ce0eefa",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_5f02e80abcb0",
+          "name": "LLM Prompts: ChatOllama",
+          "artifact_type": "prompts",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:54.676308+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 183
+          },
+          "content": {
+            "prompts": [
+              "Human: Summarize this feature design in 2 sentences:\n\nResearch: No research\nSecurity: No security analysis\nPlan: No plan"
+            ],
+            "model": "ChatOllama",
+            "prompt_count": 1
+          }
+        },
+        {
+          "artifact_id": "artifact_7b43c681651f",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_5f02e80abcb0",
+          "name": "LLM Response",
+          "artifact_type": "response",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:56.464271+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 880
+          },
+          "content": {
+            "text": "There is no existing feature design to summarize. The text appears to be a placeholder or a template indicating that there is currently no design for the feature, as it lacks any actual content.",
+            "context": {
+              "prompts": [
+                "Human: Summarize this feature design in 2 sentences:\n\nResearch: No research\nSecurity: No security analysis\nPlan: No plan"
+              ],
+              "model": "ChatOllama",
+              "run_id": "019c5059-4933-7232-8523-699db4430db2",
+              "parent_run_id": null,
+              "tags": [],
+              "metadata": {
+                "langgraph_step": 3,
+                "langgraph_node": "aggregate",
+                "langgraph_triggers": [
+                  "branch:to:aggregate"
+                ],
+                "langgraph_path": [
+                  "__pregel_pull",
+                  "aggregate"
+                ],
+                "langgraph_checkpoint_ns": "aggregate:b9581163-5838-7f0b-ed62-418a22794954",
+                "checkpoint_ns": "aggregate:b9581163-5838-7f0b-ed62-418a22794954",
+                "ls_provider": "ollama",
+                "ls_model_name": "llama3.1:8b",
+                "ls_model_type": "chat",
+                "ls_temperature": 0.7
+              }
+            }
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:35:56.464628+00:00",
+      "duration_ms": 1788
+    },
+    {
+      "span_id": "span_d670170fc231",
+      "parent_span_id": null,
+      "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+      "name": "CoordinatorAgent Execution",
+      "type": "agent",
+      "status": "completed",
+      "start_time": "2026-02-12T05:35:44.252582+00:00",
+      "agent_metadata": {},
+      "steps": [],
+      "artifacts": [
+        {
+          "artifact_id": "artifact_ea7c8bc34ffa",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_d670170fc231",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:45.674318+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 1821
+          },
+          "content": {
+            "context": {
+              "requirements": "The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application.",
+              "delegation_plan": "Based on the requirements provided, here are the specialists that should be involved in designing user authentication for a web application:\n\n1. **Security Analyst**: This specialist will focus on ensuring the security measures such as hashing and salting passwords, HTTPS encryption, two-factor authentication (2FA) or multi-factor authentication (MFA) options, account locking after failed login attempts, and compliance with industry standards like OWASP guidelines.\n2. **Implementation Planner/Software Developer**: This specialist will be responsible for implementing the user authentication functionality, including registration process, validation of username, email address, and other required information, social media login integration, and password reset functionality.\n3. **Researcher** (optional): While a researcher may not be directly involved in the implementation, they could provide valuable input on the latest security threats and vulnerabilities related to user authentication. They could also help identify potential weaknesses in the design or implementation.\n\nNote that these roles can overlap, and individuals with expertise in multiple areas may be able to handle more than one of these responsibilities. However, it's essential to have a team with diverse skill sets to ensure comprehensive coverage of security, functionality, and compliance requirements."
+            },
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Requirements: The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application."
+              }
+            ]
+          }
+        },
+        {
+          "artifact_id": "artifact_87fffd772df7",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_d670170fc231",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:54.671184+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 2883
+          },
+          "content": {
+            "context": {
+              "requirements": "The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application.",
+              "delegation_plan": "Based on the given requirements, here's a list of specialists who would be essential for creating a secure and efficient account management system:\n\n1. **Security Analyst**: This specialist will ensure that the system is designed with security in mind from the ground up. They'll analyze potential vulnerabilities and implement measures to prevent them.\n2. **Implementation Planner/Software Developer**: This person will design, develop, and test the system's functionality, ensuring it meets the requirements for user registration, login, and account management.\n3. **Quality Assurance (QA) Tester**: Although not listed among your options, a QA tester is also crucial in verifying that the system works as intended and identifying any bugs or security vulnerabilities.\n\nWhile a **Researcher** might be helpful in understanding emerging trends and technologies related to account management systems, their primary role would be more focused on researching new concepts rather than implementing a specific solution.\n\nAn **Implementation Planner**, while essential for planning and coordinating the development process, is not typically involved in designing or developing the system itself."
+            },
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Requirements: The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application."
+              },
+              {
+                "role": "coordinator",
+                "content": "Delegating to: Based on the given requirements, here's a list of specialists who would be essential for creating a secure and efficient account management system:\n\n1. **Security Analyst**: This specialist will ensure that the system is designed with security in mind from the ground up. They'll analyze potential vulnerabilities and implement measures to prevent them.\n2. **Implementation Planner/Software Developer**: This person will design, develop, and test the system's functionality, ensuring it meets the requirements for user registration, login, and account management.\n3. **Quality Assurance (QA) Tester**: Although not listed among your options, a QA tester is also crucial in verifying that the system works as intended and identifying any bugs or security vulnerabilities.\n\nWhile a **Researcher** might be helpful in understanding emerging trends and technologies related to account management systems, their primary role would be more focused on researching new concepts rather than implementing a specific solution.\n\nAn **Implementation Planner**, while essential for planning and coordinating the development process, is not typically involved in designing or developing the system itself."
+              }
+            ]
+          }
+        },
+        {
+          "artifact_id": "artifact_b81e469106ce",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_d670170fc231",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:56.465766+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 1969
+          },
+          "content": {
+            "results": {
+              "final_summary": "There is no existing feature design to summarize. The text appears to be a placeholder or a template indicating that there is currently no design for the feature, as it lacks any actual content."
+            },
+            "status": "completed",
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Requirements: The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application."
+              },
+              {
+                "role": "coordinator",
+                "content": "Delegating to: Based on the given requirements, here's a list of specialists who would be essential for creating a secure and efficient account management system:\n\n1. **Security Analyst**: This specialist will ensure that the system is designed with security in mind from the ground up. They'll analyze potential vulnerabilities and implement measures to prevent them.\n2. **Implementation Planner/Software Developer**: This person will design, develop, and test the system's functionality, ensuring it meets the requirements for user registration, login, and account management.\n3. **Quality Assurance (QA) Tester**: Although not listed among your options, a QA tester is also crucial in verifying that the system works as intended and identifying any bugs or security vulnerabilities.\n\nWhile a **Researcher** might be helpful in understanding emerging trends and technologies related to account management systems, their primary role would be more focused on researching new concepts rather than implementing a specific solution.\n\nAn **Implementation Planner**, while essential for planning and coordinating the development process, is not typically involved in designing or developing the system itself."
+              },
+              {
+                "role": "coordinator",
+                "content": "Summary: There is no existing feature design to summarize. The text appears to be a placeholder or a template indicating that there is currently no design for the feature, as it lacks any actual content."
+              }
+            ]
+          }
+        },
+        {
+          "artifact_id": "artifact_50ee20d2734d",
+          "trace_id": "trace_9fce71d2-dfd7-4716-b9e2-ea38f87764a0",
+          "span_id": "span_d670170fc231",
+          "name": "Node Output",
+          "artifact_type": "output",
+          "content_type": "application/json",
+          "metadata": {},
+          "created_at": "2026-02-12T05:35:56.467309+00:00",
+          "storage": {
+            "strategy": "inline",
+            "size_bytes": 3464
+          },
+          "content": {
+            "task": "Design user authentication for a web application",
+            "context": {
+              "requirements": "The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application.",
+              "delegation_plan": "Based on the given requirements, here's a list of specialists who would be essential for creating a secure and efficient account management system:\n\n1. **Security Analyst**: This specialist will ensure that the system is designed with security in mind from the ground up. They'll analyze potential vulnerabilities and implement measures to prevent them.\n2. **Implementation Planner/Software Developer**: This person will design, develop, and test the system's functionality, ensuring it meets the requirements for user registration, login, and account management.\n3. **Quality Assurance (QA) Tester**: Although not listed among your options, a QA tester is also crucial in verifying that the system works as intended and identifying any bugs or security vulnerabilities.\n\nWhile a **Researcher** might be helpful in understanding emerging trends and technologies related to account management systems, their primary role would be more focused on researching new concepts rather than implementing a specific solution.\n\nAn **Implementation Planner**, while essential for planning and coordinating the development process, is not typically involved in designing or developing the system itself."
+            },
+            "messages": [
+              {
+                "role": "coordinator",
+                "content": "Requirements: The key requirement is to create a secure and efficient system that allows users to register, login, and manage their accounts within the web application."
+              },
+              {
+                "role": "coordinator",
+                "content": "Delegating to: Based on the given requirements, here's a list of specialists who would be essential for creating a secure and efficient account management system:\n\n1. **Security Analyst**: This specialist will ensure that the system is designed with security in mind from the ground up. They'll analyze potential vulnerabilities and implement measures to prevent them.\n2. **Implementation Planner/Software Developer**: This person will design, develop, and test the system's functionality, ensuring it meets the requirements for user registration, login, and account management.\n3. **Quality Assurance (QA) Tester**: Although not listed among your options, a QA tester is also crucial in verifying that the system works as intended and identifying any bugs or security vulnerabilities.\n\nWhile a **Researcher** might be helpful in understanding emerging trends and technologies related to account management systems, their primary role would be more focused on researching new concepts rather than implementing a specific solution.\n\nAn **Implementation Planner**, while essential for planning and coordinating the development process, is not typically involved in designing or developing the system itself."
+              },
+              {
+                "role": "coordinator",
+                "content": "Summary: There is no existing feature design to summarize. The text appears to be a placeholder or a template indicating that there is currently no design for the feature, as it lacks any actual content."
+              }
+            ],
+            "results": {
+              "final_summary": "There is no existing feature design to summarize. The text appears to be a placeholder or a template indicating that there is currently no design for the feature, as it lacks any actual content."
+            },
+            "agent_id": "coordinator",
+            "status": "completed"
+          }
+        }
+      ],
+      "output": {},
+      "end_time": "2026-02-12T05:35:56.467925+00:00",
+      "duration_ms": 12215
+    }
+  ],
+  "summary": {
+    "total_spans": 4,
+    "failed_spans": 0,
+    "extra": {},
+    "result": "success",
+    "workflow": "authentication_feature_design",
+    "agents_executed": 4,
+    "final_result": "There is no existing feature design to summarize. The text appears to be a placeholder or a template indicating that there is currently no design for the feature, as it lacks any actual content.",
+    "error": "ZipkinExporter.__init__() got an unexpected keyword argument 'endpoint'",
+    "type": "TypeError"
+  }
+}
